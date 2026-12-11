@@ -1,20 +1,31 @@
 from __future__ import annotations
 
-import json
+import os
 from pathlib import Path
 
 from dispatch.models.aircraft import Aircraft
 
 _APP_DIR = Path(__file__).resolve().parents[2]  # app/
-AIRCRAFT_DIR = _APP_DIR / "data" / "aircraft"
+_DEFAULT_DIR = _APP_DIR / "data" / "aircraft"
 
 
 class AircraftRepository:
-    """Cadastro de aeronaves persistido em JSON, um arquivo por matricula."""
+    """Cadastro de aeronaves persistido em JSON, um arquivo por matricula.
+
+    O diretorio pode ser sobrescrito com a variavel de ambiente
+    FLYPLAN_DATA_DIR, permitindo rodar a CLI e os testes contra um cadastro
+    isolado.
+    """
 
     def __init__(self, directory: Path | None = None):
-        self.directory = directory if directory is not None else AIRCRAFT_DIR
+        if directory is not None:
+            self.directory = Path(directory)
+        elif os.environ.get("FLYPLAN_DATA_DIR"):
+            self.directory = Path(os.environ["FLYPLAN_DATA_DIR"])
+        else:
+            self.directory = _DEFAULT_DIR
         self.directory.mkdir(parents=True, exist_ok=True)
+
 
     def _path(self, registration: str) -> Path:
         filename = f"{registration.upper().replace(' ', '-')}.json"

@@ -126,7 +126,10 @@ web/UI so na Fase 2), `pytest`. Depois, na meteo: `httpx` + `metar-taf-parser`.
 2. [x] Modelo de aeronave com validações (MTOW > vazio, MLW/MZFW coerentes, Vy > Vs,
    categoria A-D, consumo por fase).
 3. [x] Cadastro persistido em `app/data/aircraft/<matricula>.json` + CLI `flyplan aircraft
-   seed/list/show`, com aeronave de referência PR-ABC (C172).
+   seed/list/show/add`, sendo `add` um formulário guiado com unidades explícitas,
+   validação pydantic na saída e confirmação de sobrescrita; aeronave de referência
+   PR-ABC (C172) semeada. O diretório do cadastro pode ser sobrescrito com a variável
+   de ambiente `FLYPLAN_DATA_DIR`, permitindo CLI e testes contra cadastro isolado.
 4. [x] Modelo de voo com validação de ICAO, EOBT, pax/pesos e EXTRA default 0.
 5. [x] Geometria great-circle (haversine em NM) com testes contra pares conhecidos.
 6. [x] Planejador de combustível: reserva 30/45 min por turno/regra, bloqueio por fase,
@@ -135,9 +138,13 @@ web/UI so na Fase 2), `pytest`. Depois, na meteo: `httpx` + `metar-taf-parser`.
    de capacidade utilizável de combustível.
 8. [x] CLI `flyplan plan` com saída rich: distância, EET, autonomia, tabela de combustível
    por fase, EXTRA destacado e tabela de pesos.
-9. [ ] Revisão de números contra voos reais conhecidos; ajustar tempos default de
-   subida/descida/táxi.
-10. [ ] Fechar módulo: README de uso em `app/` com exemplos.
+8b. [x] Cheque de equipamento mínimo IFR (`services/equipment.py`): lista base GNSS/VOR
+   com comparação case-insensitive; `flyplan plan --rules ifr` bloqueia o despacho com
+   motivo claro e código de saída 3 quando falta item.
+9. [~] Calibração contra voos reais: ferramenta entregue (`flyplan calibrate` +
+   `docs/dispatch/dispatch-calibracao.md` com coleta, tolerâncias ±10%/±5 min e ordem de
+   ajuste do cadastro). Falta preencher com os dados reais de 2-3 voos do operador.
+10. [x] Fechar módulo: README de uso em `app/` com exemplos.
 
 ## 6. Critérios de aceite do módulo
 

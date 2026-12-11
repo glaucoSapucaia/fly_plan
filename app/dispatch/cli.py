@@ -7,8 +7,12 @@ import typer
 
 from dispatch.models.aircraft import Aircraft
 from dispatch.models.flight import Flight
+from dispatch.services.equipment import missing_for_ifr
+from dispatch.services.calibration import CalibrationResult
+from dispatch.services.calibration import calibrate as run_calibration
+from dispatch.services.equipment import missing_for_ifr
 from dispatch.services.fuel import FuelPlanner
-from dispatch.services.units import hhmm, liters_to_kg
+from dispatch.services.units import hhmm, liters_to_kg, parse_hhmm
 from dispatch.services.weights import compute_weights
 from dispatch.storage.repo import AircraftRepository
 
@@ -32,6 +36,98 @@ def aircraft_seed() -> None:
     )
     path = repo.save(aircraft)
     rich.print(f"[green]OK[/] {aircraft.registration} salvo em {path}")
+
+
+@aircraft_app.command("add")
+def aircraft_add() -> None:
+    """Cadastro guiado de aeronave: pergunta campo a campo com unidades."""
+    repo = AircraftRepository()
+
+    registration = typer.prompt("Matricula (ex.: PR-ABC)").strip().upper()
+    existing = repo.directory / f"{registration}.json"
+    if existing.exists() and not typer.confirm(
+        f"{registration} ja cadastrada; sobrescrever?", default=False
+    ):
+        rich.print("[yellow]cadastro mantido, nada alterado[/]")
+        raise typer.Exit()
+
+    def ask(text: str, default: str = "") -> str:
+        return typer.prompt(text, default=default)
+
+    def ask_number(
+        text: str, unit: str, default: float | None = None
+    ) -> float | None:
+        suffix = f" [{unit}]" if unit else ""
+        default_text = "" if default is None else str(default)
+        raw = typer.prompt(f"{text}{suffix}", default=default_text)
+        raw = raw.strip().replace(",", ".")
+        return None if raw == "" else float(raw)
+
+    data: dict = {"registration": registration}
+    rich.print("[bold]Identificacao[/]")
+    data["model"] = ask("Modelo (ex.: C172M)")
+    engine = ask("Motor (piston/turboprop/jet)", default="piston")
+    data["engine_type"] = engine
+    category = ask("Categoria de minimos (A/B/C/D)", default="A")
+    data["category"] = category.upper()
+
+    rich.print("[bold]Velocidades e performance (kt / ft / fpm)[/]")
+    data["vs_kt"] = ask_number("Vs (velocidade de perda)", "kt")
+    data["vy_kt"] = ask_number("Vy (opcional)", "kt")
+    data["vref_kt"] = ask_number("Vref de pouso (opcional)", "kt")
+    data["service_ceiling_ft"] = ask_number("Teto de servico (opcional)", "ft")
+    data["single_engine_ceiling_ft"] = ask_number(
+        "Teto monomotor, bimotor (opcional)", "ft"
+    )
+    data["climb_rate_fpm"] = ask_number("Razao de subida (opcional)", "fpm")
+
+    rich.print("[bold]Consumo e trecho[/]")
+    fuel: dict = {
+        "cruise_tas_kt": ask_number("TAS de cruzeiro", "kt"),
+        "taxi_lph": ask_number("Consumo de taxi", "L/h"),
+        "climb_lph": ask_number("Consumo de subida", "L/h"),
+        "cruise_lph": ask_number("Consumo de cruzeiro", "L/h"),
+        "descent_lph": ask_number("Consumo de descida", "L/h"),
+        "climb_time_min": ask_number("Tempo medio de subida", "min"),
+        "climb_distance_nm": ask_number("Distancia de subida", "NM"),
+        "descent_time_min": ask_number("Tempo medio de descida", "min"),
+        "descent_distance_nm": ask_number("Distancia de descida", "NM"),
+        "taxi_time_min": ask_number("Tempo de taxi no solo", "min", default=8),
+        "fuel_density_kg_per_l": ask_number(
+            "Densidade do combustivel", "kg/L", default=0.71
+        ),
+    }
+    data["fuel"] = fuel
+
+    rich.print("[bold]Pesos e limites (kg / L)[/]")
+    mtow = ask_number("MTOW", "kg")
+    weights: dict = {
+        "empty_kg": ask_number("Peso vazio", "kg"),
+        "mtow_kg": mtow,
+        "mlw_kg": ask_number("MLW", "kg", default=mtow),
+        "mzfw_kg": ask_number("MZFW", "kg", default=mtow),
+        "fuel_capacity_l": ask_number("Combustivel utilizavel", "L"),
+    }
+    data["weights"] = weights
+
+    rich.print("[bold]Equipamentos[/]")
+    equipment_raw = ask(
+        "Equipamentos separados por virgula (ex.: GNSS, VOR, DME, Baro-VNAV)"
+    )
+    data["equipment"] = [
+        item.strip().upper() for item in equipment_raw.split(",") if item.strip()
+    ]
+
+    try:
+        aircraft = Aircraft.model_validate(data)
+    except Exception as exc:  # pydantic ValidationError/ValueError de validadores
+        rich.print(f"[red]cadastro invalido: {exc}[/]")
+        raise typer.Exit(code=1)
+
+    path = repo.save(aircraft)
+    rich.print(
+        f"[green]OK[/] {aircraft.registration} ({aircraft.model}) salvo em {path}"
+    )
 
 
 @aircraft_app.command("list")
@@ -84,6 +180,15 @@ def plan(
     except FileNotFoundError as exc:
         rich.print(f"[red]{exc}[/]")
         raise typer.Exit(code=1)
+
+    if rules == "ifr":
+        missing = missing_for_ifr(aircraft)
+        if missing:
+            rich.print(
+                f"[red]NO-GO IFR - equipamento minimo faltante em "
+                f"{aircraft.registration}: {', '.join(missing)}[/]"
+            )
+            raise typer.Exit(code=3)
 
     flight = Flight(
         registration=aircraft.registration,
@@ -162,6 +267,76 @@ def plan(
         raise typer.Exit(code=1)
     if not weights.ok:
         raise typer.Exit(code=2)
+
+
+@app.command()
+def calibrate(
+    aircraft_registration: str = typer.Option(..., "--aircraft", help="Matricula cadastrada"),
+    origin: str = typer.Option(..., "--from", help="ICAO origem"),
+    destination: str = typer.Option(..., "--to", help="ICAO destino"),
+    eobt: str = typer.Option(..., "--eobt", help="UTC 'AAAA-MM-DDTHH:MM'"),
+    rules: str = typer.Option("vfr", "--rules", help="vfr | ifr"),
+    period: str = typer.Option("day", "--period", help="day | night"),
+    alternate: str = typer.Option(None, "--alternate", help="ICAO alternativa (IFR)"),
+    pilot_kg: float = typer.Option(80, "--pilot", help="Peso do piloto (kg)"),
+    extra_fuel_l: float = typer.Option(0, "--extra", help="EXTRA considerado no planejado (L)"),
+    observed_fuel_l: float = typer.Option(..., "--observed-fuel", help="Combustivel efetivamente embarcado no voo real (L)"),
+    observed_eet: str = typer.Option(..., "--observed-eet", help="EET observado hh:mm"),
+) -> None:
+    """Compara o despacho planejado com um voo real (combustivel e EET)."""
+    repo = AircraftRepository()
+    try:
+        aircraft = repo.load(aircraft_registration)
+    except FileNotFoundError as exc:
+        rich.print(f"[red]{exc}[/]")
+        raise typer.Exit(code=1)
+
+    flight = Flight(
+        registration=aircraft.registration,
+        origin=origin,
+        destination=destination,
+        alternate=alternate,
+        eobt=dt.datetime.fromisoformat(eobt),
+        rules=rules,  # type: ignore[arg-type]
+        period=period,  # type: ignore[arg-type]
+        pilot_kg=pilot_kg,
+        pax_kg=[],
+        baggage_kg=0,
+        extra_fuel_l=extra_fuel_l,
+    )
+
+    planner = FuelPlanner(aircraft, flight, extra_fuel_l=flight.extra_fuel_l)
+    fuel_plan = planner.plan()
+    result = run_calibration(
+        planned_block_l=planner.block_l(fuel_plan),
+        planned_eet_min=fuel_plan.eet_min,
+        observed_block_l=observed_fuel_l,
+        observed_eet_min=parse_hhmm(observed_eet),
+    )
+
+    table = rich.table.Table("Grandeza", "Planejado", "Observado", "Desvio", "Status")
+    table.add_row(
+        "Combustivel a decolar (L)",
+        f"{result.planned_block_l:.1f}",
+        f"{result.observed_block_l:.1f}",
+        f"{result.fuel_delta_l:+.1f} ({result.fuel_delta_pct:+.1f}%)",
+        "OK" if abs(result.fuel_delta_pct) <= 10 else "FORA",
+    )
+    table.add_row(
+        "EET",
+        hhmm(result.planned_eet_min),
+        hhmm(result.observed_eet_min),
+        f"{result.eet_delta_min:+.1f} min",
+        "OK" if abs(result.eet_delta_min) <= 5 else "FORA",
+    )
+    rich.print(table)
+
+    if not result.within_tolerance:
+        rich.print(
+            "[red]desvio acima da tolerancia (+-10% combustivel, +-5 min EET); "
+            "ajuste o cadastro conforme docs/dispatch/dispatch-calibracao.md[/]"
+        )
+        raise typer.Exit(code=4)
 
 
 def main() -> None:
