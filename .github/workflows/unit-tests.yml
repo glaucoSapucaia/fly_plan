@@ -1,6 +1,8 @@
 name: unit-tests
 
-# Roda SOMENTE os testes unitarios em Pull Requests direcionados a develop.
+# Roda SOMENTE os testes unitarios em Pull Requests direcionados a develop
+# e novamente apos o merge (push em develop), garantindo a qualidade do codigo
+# que efetivamente chegou na branch.
 # Testes de integracao/e2e (marcados com @pytest.mark.integration) ficam de fora
 # e devem rodar em pipeline propria, nao no CI de PR.
 
@@ -12,6 +14,9 @@ on:
       - opened
       - reopened
       - synchronize
+  push:
+    branches:
+      - develop
 
 jobs:
   unit-tests:
