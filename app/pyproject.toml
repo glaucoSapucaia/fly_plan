@@ -26,3 +26,6 @@ packages = ["dispatch"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integration: testes de integracao/e2e; excluidos do CI de PR (unit-tests.yml)",
+]
