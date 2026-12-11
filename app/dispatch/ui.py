@@ -12,6 +12,14 @@ Uso:
 from __future__ import annotations
 
 import datetime as dt
+import sys
+from pathlib import Path
+
+# Garante que app/ está no sys.path quando rodando no Streamlit Cloud,
+# onde o pacote não é instalado via pyproject.toml.
+_APP_DIR = Path(__file__).resolve().parents[1]
+if str(_APP_DIR) not in sys.path:
+    sys.path.insert(0, str(_APP_DIR))
 
 import streamlit as st
 
