@@ -1,0 +1,108 @@
+PRD Fase 1 Revisado - Com Mínimos
+VFR + Mínimos IFR por Procedimento
+
+1. Objetivo
+Despacho completo em menos de 3 minutos: piloto informa aeronave, origem, destino, EOBT,
+VFR ou IFR, diurno/noturno, pax + bagagem. Sistema calcula combustível mínimo, sugere
+alternativa, faz W&B, avalia meteo, avalia procedimentos, dá GO/NO-GO com motivo claro + FPL
+texto para AISWEB.
+Piloto não informa combustível e não informa alternativa.
+2. Entrada do piloto
+Aeronave por matrícula: Vs, Vx, Vy, Vref, V1/Vr/V2, Vyse, teto serviço/monomotor, razão subida,
+consumo por fase, MTOW, MLW, MZFW, capacidade combustível, envelope CG, categoria para
+mínimos (A/B/C/D), equipamentos e sensores (GNSS, Baro-VNAV, DME, etc)
+Voo: ICAO origem, ICAO destino, data/EOBT, VFR ou IFR, diurno/noturno, pax + pesos,
+bagagem
+3. Combustível mínimo automático - RBAC 91
+VFR diurno: destino + 30 min
+VFR noturno: destino + 45 min
+IFR: destino + alternativa sugerida + 45 min
+Saída: táxi + subida + cruzeiro + descida + alternativa + reserva final + contingência 10% = mínimo
+em L/kg + autonomia hh:mm. Piloto só adiciona EXTRA.
+Fase 1 usa great-circle / velocidade cruzeiro para EET inicial, depois recalcula com alternativa
+escolhida.
+4. Sugestão automática de alternativa
+Piloto informa só origem e destino. Sistema sugere 1 principal + 2 opções.
+Lógica:
+1. Filtra aeródromos em raio operacional do destino: 100 NM pistão, 200 NM turboélice/jato
+2. Elimina quem não cumpre:
+tem IAP compatível se voo IFR
+LDA suficiente para o peso com fator 1,25 seca / 1,43 molhada-grama
+PCN >= ACN e largura mínima do modelo
+TAF cobrindo ETA destino + 1h acima dos mínimos
+3. Ordena por menor extra de combustível + melhor meteo + melhor pista
+
+1 / 3
+
+4. Apresenta com motivo: SBKP principal - ILS, pista 3.270m, TAF OK, +28 min
+Piloto confirma ou troca. Troca recalcula combustível, W&B e EET.
+Se VFR com destino VFR válido, alternativa é opcional, mas sistema sugere 1 por segurança.
+5. Matriz GO / NO-GO Fase 1 - 6 cheques
+1. Peso e Balanceamento
+vazio + piloto + pax + bagagem + combustível com alternativa
+Checa MTOW, MLW, MZFW, CG dianteiro/traseiro
+Se estourar: NO-GO + sugestão em ordem: tirar EXTRA > tirar bagagem > remanejar pax >
+reduzir pax
+2. Pista - Comprimento
+Base ROTAER do ciclo vigente com data de validade visível
+LDA origem / destino / alternativa sugerida x requerida no peso
+Se requerida > disponível: NO-GO. Ex: precisa 1.100m, tem 900m
+3. Pista - Resistência e largura
+PCN x ACN, largura mínima por modelo
+Se incompatível: NO-GO ou GO COM RESTRIÇÃO
+4. Meteorologia VFR - Leitura de METAR/TAF com GO/NO-GO
+METAR: sempre o último publicado, mostra hora Z + idade. Ex: emitido há 35 min
+Sem estação no aeródromo: usa mais próximo, mostra estação, distância NM, validade
+TAF: vigente cobrindo EOBT+EET+1h para origem/destino/alternativa. Esse decide GO/NO-GO
+Sem TAF válido para EOBT: status PRELIMINAR + re-briefing T-6h, T-2h, T-1h. Nunca dá FINAL
+Sistema extrai teto (BKN/OVC), visibilidade, tempo presente, vento, CB/TS e cruza com mínimos
+VFR RBAC 91 por classe e turno:
+Classe G diurno: referência visual, teto e vis mínimos aplicáveis
+Classe C/D: teto e vis mais restritivos
+Noturno: adicional + exige balizamento
+Saída em claro:
+GO VFR - 2.500 ft BKN, 8 km, sem TS no TAF até EET+1h
+NO-GO VFR - destino com 800 ft OVC na ETA, abaixo do mínimo VFR
+ATENÇÃO - PROB30 TS entre EOBT+1h e +2h
+5. Procedimentos IFR - Leitura de cartas + mínimos
+Para voo IFR, lê IAC do ciclo vigente de origem/destino/alternativa
+Lista por pista prevista: ex. ILS Y RWY 15, RNP Z RWY 15, VOR X
+Para cada uma extrai:
+DA/H ou MDA/H
+
+2 / 3
+
+visibilidade / RVR mínima por categoria A/B/C/D da aeronave
+gradiente de arremetida requerido
+luzes / sensores exigidos
+Cruza com:
+TAF da ETA: teto >= DA/MDA + margem e vis >= mínima do procedimento?
+performance: cumpre gradiente de arremetida naquele peso?
+equipamento da matrícula: tem sensor requerido? Ex: sem Baro-VNAV não usa mínimos LPV
+mais baixos
+Saída prática por procedimento: OPERÁVEL / OPERÁVEL COM MARGEM MENOR / NÃO
+RECOMENDADO / ABAIXO DOS MÍNIMOS, sempre com números: ILS Y: DA 280 ft, RVR
+550m - TAF prevê 600 ft / 3.000m
+Se nenhum procedimento fecha: destino marcado ABAIXO DOS MÍNIMOS IFR , força alternativa,
+recalcula combustível. Se mesmo assim não fecha: NO-GO IFR para aquele EOBT + sugestão de
+novo horário
+Fase 1 implementa como tabela de mínimos por IAC + TAF, sem vetorizar carta inteira
+6. Equipamento mínimo IFR
+Se IFR e faltar equipamento: NO-GO com item faltante listado
+Resultado final:
+GO / GO COM RESTRIÇÃO / NO-GO
+Sempre com motivo: pista curta 200m , MLW estourado 80kg , TAF abaixo mínimo VFR ,
+nenhum IAC operável na ETA
+Fica para Fase 2/4: través/cauda limite, gradiente OEI completo, accelerate-stop/go, TODA/ASDA,
+balizamento noturno detalhado.
+6. FPL texto
+Gera FPL ICAO com alternativa sugerida já preenchida, pronto para colar no AISWEB. Botão
+copiar + checklist conferir.
+7. Critérios de aceite
+Informar só origem/destino gera alternativa válida sem digitação extra
+Trocar VFR para IFR recalcula combustível + exige IAP + mostra procedimentos operáveis
+Trocar alternativa recalcula tudo
+VFR abaixo dos mínimos dá NO-GO VFR com teto/vis que causou
+IFR sem procedimento viável dá NO-GO IFR e sugere horário
+Sem TAF válido nunca mostra FINAL, só PRELIMINAR
+FPL cola sem erro no AISWEB
