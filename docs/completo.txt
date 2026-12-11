@@ -1,0 +1,149 @@
+Escopo Completo - Aplicativo
+de Planejamento de Voo
+EFB Brasil - Todas as Fases
+
+1. Visão Geral
+Aplicativo completo de planejamento e acompanhamento de voo para pilotos brasileiros, padrão
+DECEA/ANAC, para aviação geral, VFR e IFR, incluindo monomotor, bimotor a pistão, turboélice e
+jato leve.
+O piloto informa: aeronave, origem, destino, horário pretendido de decolagem (EOBT), VFR ou
+IFR, diurno/noturno, número de passageiros com peso aproximado e bagagem. O aplicativo
+retorna viabilidade completa do voo.
+Objetivo: ser a única plataforma que o piloto usará. AISWEB será usado apenas para conferência.
+2. Módulo 1 - Entrada de Dados do Voo
+Cadastro de aeronaves por matrícula:
+modelo, categoria para mínimos A/B/C/D
+velocidades Vs, Vx, Vy, Vref, V1/Vr/V2, Vyse
+teto de serviço e teto monomotor
+razão de subida, consumo por fase (táxi, subida, cruzeiro, descida)
+MTOW, MLW, MZFW
+capacidade de combustível utilizável
+envelope de CG dianteiro/traseiro
+equipamentos e sensores (GNSS, Baro-VNAV, DME, etc)
+Dados do voo que o piloto informa:
+ICAO origem, ICAO destino
+data / EOBT
+regra: VFR ou IFR
+diurno / noturno
+passageiros + pesos aproximados
+bagagem
+O piloto não informa combustível e não informa alternativa.
+Validação de equipamentos mínimos para IFR. Se faltar equipamento, bloqueia despacho IFR com
+motivo claro.
+Combustível mínimo calculado pelo sistema - RBAC 91:
+VFR diurno: até destino + 30 min
+
+1 / 5
+
+VFR noturno: até destino + 45 min
+IFR: até destino + alternativa + 45 min
+Retorno: táxi + subida + cruzeiro + descida + alternativa + reserva final 30/45 min + contingência
+10% = mínimo em L/kg + autonomia hh:mm. Piloto só adiciona EXTRA. Valor alimenta W&B e
+navegação.
+3. Módulo 2 - Aeródromos e Performance
+Base ROTAER/AIP Brasil por ciclo AIRAC 28 dias, com data de validade visível.
+Dados: comprimento/largura pista, LDA/TODA/ASDA, PCN x ACN, balizamento, IAP disponível,
+horários, combustível, serviços.
+Checagem: pode decolar e pousar com aquela aeronave, naquele peso e condição?
+Fase 1: comprimento LDA x requerida com fator 1,25 seca / 1,43 molhada-grama, PCN x ACN,
+largura mínima.
+Fase 2/4: vento través/cauda, TODA/ASDA, balizamento noturno, accelerate-stop/go, gradiente
+OEI para bimotores.
+4. Módulo 3 - Meteorologia
+Leitura de METAR/SPECI, TAF, GAMET, SIGMET/AIRMET, SIGWX, vento em altitude.
+Fonte primária REDEMET + alternativa internacional com cache.
+Voo próximo:
+METAR: último publicado, hora em hora. Mostra hora Z + idade. Ex: emitido há 35 min
+Sem estação no aeródromo: usa METAR mais próximo, mostra estação, distância NM e
+validade
+TAF: vigente que cubra EOBT + EET + 1h para origem/destino/alternativa. É o TAF que decide
+GO/NO-GO
+Planejamento com antecedência:
+Sem METAR/TAF válido para EOBT: briefing PRELIMINAR com melhor dado disponível + GAMET,
+SIGMET, vento altitude, modelo. Marca: PRELIMINAR - atualizar antes do voo
+Atualização automática + re-briefing T-6h, T-2h, T-1h + alerta imediato se cair abaixo dos
+mínimos VFR/IFR
+GO/NO-GO VFR:
+Extrai teto BKN/OVC, visibilidade, tempo presente, vento, CB/TS
+Cruza com mínimos VFR RBAC 91 por Classe C/D/G e diurno/noturno
+Saída em claro: GO VFR, NO-GO VFR com causa, ATENÇÃO PROB30 TS
+Procedimentos IFR:
+Lê IAC do ciclo vigente por pista prevista: ILS, RNP, VOR
+
+2 / 5
+
+Extrai DA/H ou MDA/H, vis/RVR mínima por categoria, gradiente arremetida, sensores exigidos
+Cruza com TAF da ETA + performance + equipamento da matrícula
+Saída por procedimento: OPERÁVEL / MARGEM MENOR / NÃO RECOMENDADO / ABAIXO DOS
+MÍNIMOS
+Se nenhum fecha: destino ABAIXO DOS MÍNIMOS IFR, força alternativa, recalcula combustível,
+sugere novo horário
+5. Módulo 4 - NOTAM e Briefing Completo
+NOTAM de aeródromo, rota, navegação, espaço aéreo e TRIGGER AIRAC.
+Filtro por corredor 10 NM da rota, validade em EOBT+EET, relevância por tipo aeronave.
+Classificação: Impeditivo, Atenção, Informativo. Tradução em claro. Ex: SBGR RWY 10L/28R CLSD -
+> pista fechada para obra no horário do voo.
+Briefing único pré-voo em PDF: voo, meteo PRELIMINAR/FINAL, NOTAM por fase, cartas,
+performance, W&B, REA, frequências, fonia, FPL pronto.
+Pacote offline para rota sem internet + aviso de base desatualizada.
+6. Módulo 5 - Planejamento da Navegação
+Rota por aerovias, fixos, DCT, SID/STAR/IAC AIP Brasil.
+Proa/distância/tempo por perna, nível ideal por regra semicircular, RVSM, vento, topo
+subida/descida.
+Combustível detalhado por perna a partir do mínimo do Módulo 1.
+Definição automática de alternativa quando destino abaixo dos mínimos ou sem IAP compatível.
+Links e cartas para conferência: ADC, SID, STAR, IAC, WAC, ROTAER, AIP, AISWEB, REDEMET do
+ciclo vigente.
+7. Módulo 6 - Peso e Balanceamento
+Cálculo por estação: vazio + piloto + pax + bagagem + combustível calculado.
+Verifica MTOW, MLW, MZFW, CG dianteiro/traseiro. Gráfico envelope + alerta + sugestão em
+ordem: tirar EXTRA, tirar bagagem, remanejar pax, reduzir pax.
+8. Módulo 7 - Mapa em Voo com Relevo em Tempo Real
+Mapa vetorial aeronáutico com aeródromos, ATZ, TMA, CTR, FIR, aerovias, fixos, espaços
+condicionados/proibidos/restritos, modo VFR claro e IFR escuro, 100% offline com tiles.
+REA - Rotas Especiais:
+indica se existe REA no trecho, traçado, nome/código, entrada/saída, altitudes/limites
+alerta se cruza/entra/deve usar REA. Ex: TMA São Paulo, Rio, Belo Horizonte
+perna segue REA quando aplicável
+
+3 / 5
+
+link para carta REA vigente + item próprio no briefing
+Rota com pernas, ETE, aviãozinho GPS + trilha, caixa dados: GS, TAS, vento real x previsto, proa,
+altitude GPS x baro, ETE destino, combustível restante, pôr-do-sol. Desvio lateral NM + seta
+correção.
+Terreno SRTM 30m/ALOS embarcado: perfil vertical, elevação, AGL atual, terreno à frente 10/20
+NM, MORA/MOCA. Alertas TERRENO À FRENTE, 500FT AGL.
+EFB Tipo B, auxílio à consciência situacional, não substitui TAWS/EGPWS.
+9. Módulo 8 - Comunicações e Fonia Prevista
+Previsão por trecho por Classe C/D/G, VFR/IFR e REA.
+Para cada trecho:
+quem chamar: Solo, Torre, APP, Centro, AFIS/Rádio
+número da frequência do ciclo vigente. Ex: Torre Guarulhos 118.05, São Paulo APP 119.25
+fonia sugerida pronta com callsign, posição, intenção, padrão DECEA
+Integrado ao briefing e ao mapa: ponto de troca, próxima frequência 10 NM antes, fonia em 1
+toque, offline.
+10. Módulo 9 - Integração com Aviônica
+Nível 1: GDL 90 via Wi-Fi, GPS, ADS-B, AHRS backup. Compatível GDL 39/50/52, Sentry, Stratux.
+Nível 2: Garmin Connext / Flight Stream 210/510 com GTN 650/750, G1000/G3000. Recebe
+posição, altitude, HDG, GS, TAS, vento, fuel flow. Envia plano tablet -> painel.
+Nível 3: Engine/EIS: EGT/CHT, FF, óleo, volts, real x planejado, log manutenção.
+MVP sem acordo Garmin: GDL 90 + import/export GPX/FPL manual. Segurança: só leitura + envio
+com confirmação, nunca comanda autopiloto, fallback GPS interno.
+11. Módulo 10 - Plano de Voo e Integração Governo
+FPL ICAO completo: EOBT, EET, rota, nível, velocidade, autonomia, equipamentos, alternativa
+sugerida.
+Fluxo: piloto confere -> aprova -> envia DECEA/AISWEB.
+MVP: FPL texto para colar + envio assistido. Fase 2: transmissão automática homologada.
+12. Ordem de Desenvolvimento - MVP
+Fase 1: cadastro aeronave + combustível mínimo auto + alternativa automática + W&B + METAR
+mais próximo + TAF do EOBT + GO/NO-GO VFR + mínimos IFR por procedimento + pista
+comprimento/PCN + FPL texto
+Fase 2: rota + combustível detalhado + mapa estático com perfil + REA + NOTAM filtrado +
+links/cartas
+
+4 / 5
+
+Fase 3: modo voo GPS + relevo tempo real + fonia com frequências + briefing PDF offline
+PRELIMINAR/FINAL
+Fase 4: GDL 90 + Flight Stream + envio automático FPL + SID/STAR e OEI completa

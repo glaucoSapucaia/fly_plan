@@ -1,0 +1,37 @@
+name: unit-tests
+
+# Roda SOMENTE os testes unitarios em Pull Requests direcionados a develop.
+# Testes de integracao/e2e (marcados com @pytest.mark.integration) ficam de fora
+# e devem rodar em pipeline propria, nao no CI de PR.
+
+on:
+  pull_request:
+    branches:
+      - develop
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: app/uv.lock
+
+      - name: Sincronizar ambiente (Python 3.12 via .python-version)
+        run: uv sync --locked
+
+      - name: Testes unitarios
+        run: uv run pytest -q -m "not integration"

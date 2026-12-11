@@ -1,0 +1,36 @@
+{
+  "registration": "PR-ABC",
+  "model": "C172 (referencia)",
+  "engine_type": "piston",
+  "category": "A",
+  "vs_kt": 40,
+  "vx_kt": 59,
+  "vy_kt": 74,
+  "vref_kt": 65,
+  "service_ceiling_ft": 14000,
+  "climb_rate_fpm": 730,
+  "fuel": {
+    "taxi_lph": 8,
+    "climb_lph": 40,
+    "cruise_lph": 30,
+    "descent_lph": 15,
+    "holding_lph": 30,
+    "cruise_tas_kt": 110,
+    "climb_time_min": 10,
+    "climb_distance_nm": 12,
+    "descent_time_min": 10,
+    "descent_distance_nm": 15,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 680,
+    "mtow_kg": 1111,
+    "mlw_kg": 1111,
+    "mzfw_kg": 1050,
+    "fuel_capacity_l": 144
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR"]
+}
