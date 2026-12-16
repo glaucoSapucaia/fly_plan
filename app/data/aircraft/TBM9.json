@@ -1,0 +1,39 @@
+{
+  "registration": "TBM9",
+  "model": "Daher TBM 930",
+  "engine_type": "turboprop",
+  "category": "B",
+  "vs_kt": 69,
+  "vx_kt": 85,
+  "vy_kt": 118,
+  "vref_kt": 95,
+  "v1_kt": 88,
+  "vr_kt": 95,
+  "v2_kt": 108,
+  "service_ceiling_ft": 31000,
+  "climb_rate_fpm": 2700,
+  "fuel": {
+    "taxi_lph": 70,
+    "climb_lph": 370,
+    "cruise_lph": 230,
+    "descent_lph": 110,
+    "holding_lph": 190,
+    "cruise_tas_kt": 330,
+    "climb_time_min": 20,
+    "climb_distance_nm": 55,
+    "descent_time_min": 20,
+    "descent_distance_nm": 55,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 2170,
+    "mtow_kg": 3354,
+    "mlw_kg": 3220,
+    "mzfw_kg": 3000,
+    "fuel_capacity_l": 1218
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

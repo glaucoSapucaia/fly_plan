@@ -1,0 +1,41 @@
+{
+  "registration": "PA34",
+  "model": "Piper PA-34-220T Seneca V",
+  "engine_type": "piston",
+  "category": "B",
+  "vs_kt": 60,
+  "vx_kt": 72,
+  "vy_kt": 87,
+  "vref_kt": 78,
+  "v1_kt": 68,
+  "vr_kt": 75,
+  "v2_kt": 90,
+  "vyse_kt": 88,
+  "service_ceiling_ft": 25000,
+  "single_engine_ceiling_ft": 14000,
+  "climb_rate_fpm": 1200,
+  "fuel": {
+    "taxi_lph": 18,
+    "climb_lph": 110,
+    "cruise_lph": 95,
+    "descent_lph": 35,
+    "holding_lph": 85,
+    "cruise_tas_kt": 170,
+    "climb_time_min": 14,
+    "climb_distance_nm": 22,
+    "descent_time_min": 15,
+    "descent_distance_nm": 25,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 1450,
+    "mtow_kg": 2155,
+    "mlw_kg": 2052,
+    "mzfw_kg": 1950,
+    "fuel_capacity_l": 462
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR"]
+}

@@ -1,0 +1,41 @@
+{
+  "registration": "C402C",
+  "model": "Cessna 402C",
+  "engine_type": "piston",
+  "category": "B",
+  "vs_kt": 73,
+  "vx_kt": 85,
+  "vy_kt": 105,
+  "vref_kt": 89,
+  "v1_kt": 80,
+  "vr_kt": 88,
+  "v2_kt": 100,
+  "vyse_kt": 103,
+  "service_ceiling_ft": 26900,
+  "single_engine_ceiling_ft": 12700,
+  "climb_rate_fpm": 1570,
+  "fuel": {
+    "taxi_lph": 22,
+    "climb_lph": 145,
+    "cruise_lph": 118,
+    "descent_lph": 45,
+    "holding_lph": 105,
+    "cruise_tas_kt": 207,
+    "climb_time_min": 14,
+    "climb_distance_nm": 24,
+    "descent_time_min": 15,
+    "descent_distance_nm": 27,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 1875,
+    "mtow_kg": 3107,
+    "mlw_kg": 2993,
+    "mzfw_kg": 2880,
+    "fuel_capacity_l": 758
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

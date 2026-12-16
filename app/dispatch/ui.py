@@ -180,7 +180,8 @@ def page_dispatch() -> None:
         fuel_rows.append(
             (f"Reserva final ({fuel_plan.reserve_minutes} min)", fuel_plan.reserve_l)
         )
-        fuel_rows.append(("Contingencia 10%", fuel_plan.contingency_l))
+        if flight.rules == "ifr":
+            fuel_rows.append(("Contingencia 10%", fuel_plan.contingency_l))
         fuel_rows.append(("Minimo", fuel_plan.minimum_l))
         if flight.extra_fuel_l:
             fuel_rows.append(("EXTRA (piloto)", flight.extra_fuel_l))

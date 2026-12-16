@@ -53,7 +53,7 @@ class WeightLimits(BaseModel):
 class Aircraft(BaseModel):
     """Cadastro de aeronave por matricula."""
 
-    registration: str = Field(min_length=4, max_length=8)
+    registration: str = Field(min_length=3, max_length=8)
     model: str
     engine_type: Literal["piston", "turboprop", "jet"] = "piston"
     category: Literal["A", "B", "C", "D"] = "A"

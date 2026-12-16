@@ -1,0 +1,41 @@
+{
+  "registration": "EMB121",
+  "model": "Embraer EMB-121 Xingu",
+  "engine_type": "turboprop",
+  "category": "B",
+  "vs_kt": 78,
+  "vx_kt": 90,
+  "vy_kt": 112,
+  "vref_kt": 98,
+  "v1_kt": 90,
+  "vr_kt": 97,
+  "v2_kt": 108,
+  "vyse_kt": 112,
+  "service_ceiling_ft": 26000,
+  "single_engine_ceiling_ft": 12000,
+  "climb_rate_fpm": 1700,
+  "fuel": {
+    "taxi_lph": 90,
+    "climb_lph": 450,
+    "cruise_lph": 310,
+    "descent_lph": 150,
+    "holding_lph": 260,
+    "cruise_tas_kt": 245,
+    "climb_time_min": 20,
+    "climb_distance_nm": 48,
+    "descent_time_min": 20,
+    "descent_distance_nm": 48,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 3380,
+    "mtow_kg": 5670,
+    "mlw_kg": 5443,
+    "mzfw_kg": 5080,
+    "fuel_capacity_l": 1700
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

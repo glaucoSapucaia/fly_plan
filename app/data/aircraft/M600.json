@@ -1,0 +1,39 @@
+{
+  "registration": "M600",
+  "model": "Piper M600 SLS",
+  "engine_type": "turboprop",
+  "category": "B",
+  "vs_kt": 68,
+  "vx_kt": 83,
+  "vy_kt": 118,
+  "vref_kt": 92,
+  "v1_kt": 84,
+  "vr_kt": 93,
+  "v2_kt": 103,
+  "service_ceiling_ft": 30000,
+  "climb_rate_fpm": 2300,
+  "fuel": {
+    "taxi_lph": 65,
+    "climb_lph": 330,
+    "cruise_lph": 205,
+    "descent_lph": 100,
+    "holding_lph": 170,
+    "cruise_tas_kt": 300,
+    "climb_time_min": 20,
+    "climb_distance_nm": 50,
+    "descent_time_min": 20,
+    "descent_distance_nm": 50,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 2100,
+    "mtow_kg": 3084,
+    "mlw_kg": 2948,
+    "mzfw_kg": 2766,
+    "fuel_capacity_l": 1250
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

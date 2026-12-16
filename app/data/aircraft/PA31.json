@@ -1,0 +1,41 @@
+{
+  "registration": "PA31",
+  "model": "Piper PA-31-350 Navajo Chieftain",
+  "engine_type": "piston",
+  "category": "B",
+  "vs_kt": 68,
+  "vx_kt": 80,
+  "vy_kt": 101,
+  "vref_kt": 85,
+  "v1_kt": 75,
+  "vr_kt": 83,
+  "v2_kt": 96,
+  "vyse_kt": 101,
+  "service_ceiling_ft": 24000,
+  "single_engine_ceiling_ft": 10800,
+  "climb_rate_fpm": 1340,
+  "fuel": {
+    "taxi_lph": 20,
+    "climb_lph": 130,
+    "cruise_lph": 110,
+    "descent_lph": 40,
+    "holding_lph": 95,
+    "cruise_tas_kt": 185,
+    "climb_time_min": 15,
+    "climb_distance_nm": 24,
+    "descent_time_min": 15,
+    "descent_distance_nm": 26,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 1900,
+    "mtow_kg": 3175,
+    "mlw_kg": 3062,
+    "mzfw_kg": 2950,
+    "fuel_capacity_l": 644
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

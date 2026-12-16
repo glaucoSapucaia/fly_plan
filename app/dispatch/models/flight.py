@@ -12,7 +12,7 @@ DayPeriod = Literal["day", "night"]
 class Flight(BaseModel):
     """Entrada do piloto para o planejamento do voo."""
 
-    registration: str = Field(min_length=4, max_length=8)
+    registration: str = Field(min_length=3, max_length=8)
     origin: str = Field(min_length=4, max_length=4)
     destination: str = Field(min_length=4, max_length=4)
     alternate: str | None = Field(default=None, min_length=4, max_length=4)

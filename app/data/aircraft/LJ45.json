@@ -1,0 +1,39 @@
+{
+  "registration": "LJ45",
+  "model": "Learjet 45XR",
+  "engine_type": "jet",
+  "category": "C",
+  "vs_kt": 92,
+  "vx_kt": 110,
+  "vy_kt": 145,
+  "vref_kt": 118,
+  "v1_kt": 112,
+  "vr_kt": 118,
+  "v2_kt": 128,
+  "service_ceiling_ft": 51000,
+  "climb_rate_fpm": 4780,
+  "fuel": {
+    "taxi_lph": 130,
+    "climb_lph": 1800,
+    "cruise_lph": 1150,
+    "descent_lph": 420,
+    "holding_lph": 900,
+    "cruise_tas_kt": 464,
+    "climb_time_min": 20,
+    "climb_distance_nm": 110,
+    "descent_time_min": 20,
+    "descent_distance_nm": 110,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 5375,
+    "mtow_kg": 9298,
+    "mlw_kg": 8165,
+    "mzfw_kg": 7620,
+    "fuel_capacity_l": 3610
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

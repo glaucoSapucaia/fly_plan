@@ -237,7 +237,8 @@ def plan(
         f"Reserva final ({fuel_plan.reserve_minutes} min)",
         f"{fuel_plan.reserve_l:.1f}",
     )
-    fuel_table.add_row("Contingencia 10%", f"{fuel_plan.contingency_l:.1f}")
+    if flight.rules == "ifr":
+        fuel_table.add_row("Contingencia 10%", f"{fuel_plan.contingency_l:.1f}")
     fuel_table.add_row("[bold]Minimo[/]", f"[bold]{fuel_plan.minimum_l:.1f}[/]")
     if flight.extra_fuel_l:
         fuel_table.add_row("EXTRA (piloto)", f"{flight.extra_fuel_l:.1f}")
