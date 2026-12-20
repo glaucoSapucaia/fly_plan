@@ -82,6 +82,11 @@ class Aircraft(BaseModel):
 
     equipment: list[str] = Field(default_factory=list)
 
+    # ACN (Aircraft Classification Number) — obrigatorio para MTOW > 5700 kg (ICAO Annex 14).
+    # Para aeronaves <= 5700 kg a verificacao PCN/ACN nao e exigida pela norma.
+    # Fonte: AFM/POH do modelo. None = nao cadastrado.
+    acn: float | None = None
+
     @model_validator(mode="after")
     def _check_speeds(self) -> "Aircraft":
         if self.vy_kt is not None and self.vy_kt <= self.vs_kt:

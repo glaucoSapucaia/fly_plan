@@ -4,7 +4,7 @@ from dispatch.services.fuel import FuelPlanner, FuelPlan, LegFuel
 from dispatch.services.weights import WeightSummary, compute_weights
 from dispatch.services.calibration import CalibrationResult, calibrate
 from dispatch.services.equipment import missing_for_ifr
-from dispatch.services.airports import AIRPORTS, airport_position, UnknownAirport
+from dispatch.services.airports import airport_position, UnknownAirport
 
 __all__ = [
     "great_circle_nm",
@@ -19,7 +19,6 @@ __all__ = [
     "WeightSummary",
     "compute_weights",
     "missing_for_ifr",
-    "AIRPORTS",
     "airport_position",
     "UnknownAirport",
 ]

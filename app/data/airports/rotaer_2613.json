@@ -1,0 +1,772 @@
+{
+  "airac_cycle": "2613",
+  "airac_effective_date": "2026-11-27",
+  "airac_expiry_date": "2026-12-25",
+  "airports": [
+    {
+      "icao": "SBSP",
+      "name": "Congonhas",
+      "city": "São Paulo",
+      "uf": "SP",
+      "lat": -23.6266,
+      "lon": -46.6554,
+      "elevation_ft": 2631,
+      "runways": [
+        {"designator": "17R/35L", "lda_m": 1900, "toda_m": 1940, "width_m": 45, "pcn": 68, "surface": "ASPH"},
+        {"designator": "17L/35R", "lda_m": 1435, "toda_m": 1480, "width_m": 45, "pcn": 68, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBGR",
+      "name": "Guarulhos - Governador André Franco Montoro",
+      "city": "Guarulhos",
+      "uf": "SP",
+      "lat": -23.4356,
+      "lon": -46.4731,
+      "elevation_ft": 2459,
+      "runways": [
+        {"designator": "09L/27R", "lda_m": 3000, "toda_m": 3700, "width_m": 60, "pcn": 80, "surface": "ASPH"},
+        {"designator": "09R/27L", "lda_m": 3700, "toda_m": 3700, "width_m": 60, "pcn": 80, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology", "fire"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBKP",
+      "name": "Viracopos",
+      "city": "Campinas",
+      "uf": "SP",
+      "lat": -23.0074,
+      "lon": -47.1345,
+      "elevation_ft": 2170,
+      "runways": [
+        {"designator": "15/33", "lda_m": 3240, "toda_m": 3240, "width_m": 60, "pcn": 72, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBRJ",
+      "name": "Santos Dumont",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "lat": -22.9105,
+      "lon": -43.1631,
+      "elevation_ft": 11,
+      "runways": [
+        {"designator": "02L/20R", "lda_m": 1323, "toda_m": 1323, "width_m": 45, "pcn": 55, "surface": "ASPH"},
+        {"designator": "02R/20L", "lda_m": 1289, "toda_m": 1289, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBGL",
+      "name": "Galeão - Antonio Carlos Jobim",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "lat": -22.8100,
+      "lon": -43.2506,
+      "elevation_ft": 28,
+      "runways": [
+        {"designator": "10/28", "lda_m": 4000, "toda_m": 4000, "width_m": 60, "pcn": 85, "surface": "ASPH"},
+        {"designator": "15/33", "lda_m": 3180, "toda_m": 3180, "width_m": 60, "pcn": 85, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology", "fire"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBCF",
+      "name": "Tancredo Neves - Confins",
+      "city": "Confins",
+      "uf": "MG",
+      "lat": -19.6244,
+      "lon": -43.9719,
+      "elevation_ft": 2715,
+      "runways": [
+        {"designator": "16/34", "lda_m": 3000, "toda_m": 3000, "width_m": 60, "pcn": 70, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBBR",
+      "name": "Presidente Juscelino Kubitschek",
+      "city": "Brasília",
+      "uf": "DF",
+      "lat": -15.8711,
+      "lon": -47.9186,
+      "elevation_ft": 3479,
+      "runways": [
+        {"designator": "11L/29R", "lda_m": 3300, "toda_m": 3300, "width_m": 60, "pcn": 80, "surface": "ASPH"},
+        {"designator": "11R/29L", "lda_m": 3300, "toda_m": 3300, "width_m": 60, "pcn": 80, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology", "fire"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBSV",
+      "name": "Deputado Luís Eduardo Magalhães",
+      "city": "Salvador",
+      "uf": "BA",
+      "lat": -12.9086,
+      "lon": -38.3225,
+      "elevation_ft": 64,
+      "runways": [
+        {"designator": "10/28", "lda_m": 3005, "toda_m": 3005, "width_m": 60, "pcn": 72, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBPA",
+      "name": "Salgado Filho",
+      "city": "Porto Alegre",
+      "uf": "RS",
+      "lat": -29.9944,
+      "lon": -51.1713,
+      "elevation_ft": 11,
+      "runways": [
+        {"designator": "11/29", "lda_m": 3200, "toda_m": 3200, "width_m": 60, "pcn": 68, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBCT",
+      "name": "Afonso Pena",
+      "city": "São José dos Pinhais",
+      "uf": "PR",
+      "lat": -25.5285,
+      "lon": -49.1758,
+      "elevation_ft": 2988,
+      "runways": [
+        {"designator": "15/33", "lda_m": 2500, "toda_m": 2500, "width_m": 60, "pcn": 70, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBFL",
+      "name": "Hercílio Luz",
+      "city": "Florianópolis",
+      "uf": "SC",
+      "lat": -27.6703,
+      "lon": -48.5522,
+      "elevation_ft": 20,
+      "runways": [
+        {"designator": "14/32", "lda_m": 2779, "toda_m": 2779, "width_m": 45, "pcn": 60, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBRE",
+      "name": "Governador Aluízio Alves",
+      "city": "São Gonçalo do Amarante",
+      "uf": "RN",
+      "lat": -5.9114,
+      "lon": -35.3747,
+      "elevation_ft": 171,
+      "runways": [
+        {"designator": "17/35", "lda_m": 2804, "toda_m": 2804, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBFZ",
+      "name": "Pinto Martins",
+      "city": "Fortaleza",
+      "uf": "CE",
+      "lat": -3.7762,
+      "lon": -38.5326,
+      "elevation_ft": 82,
+      "runways": [
+        {"designator": "13/31", "lda_m": 2545, "toda_m": 2545, "width_m": 60, "pcn": 65, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBBH",
+      "name": "Pampulha - Carlos Drummond de Andrade",
+      "city": "Belo Horizonte",
+      "uf": "MG",
+      "lat": -19.8512,
+      "lon": -43.9500,
+      "elevation_ft": 2589,
+      "runways": [
+        {"designator": "12/30", "lda_m": 1900, "toda_m": 1900, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBFI",
+      "name": "Cataratas do Iguaçu",
+      "city": "Foz do Iguaçu",
+      "uf": "PR",
+      "lat": -25.5289,
+      "lon": -54.5356,
+      "elevation_ft": 787,
+      "runways": [
+        {"designator": "14/32", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBUL",
+      "name": "Ten. Cel. Aviador César Bombonato",
+      "city": "Uberlândia",
+      "uf": "MG",
+      "lat": -18.8828,
+      "lon": -48.2259,
+      "elevation_ft": 3094,
+      "runways": [
+        {"designator": "17/35", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 50, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBRP",
+      "name": "Leite Lopes",
+      "city": "Ribeirão Preto",
+      "uf": "SP",
+      "lat": -21.1346,
+      "lon": -47.5478,
+      "elevation_ft": 1806,
+      "runways": [
+        {"designator": "15/33", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBSJ",
+      "name": "Prof. Urbano Ernesto Stumpf",
+      "city": "São José dos Campos",
+      "uf": "SP",
+      "lat": -23.2292,
+      "lon": -45.8615,
+      "elevation_ft": 2120,
+      "runways": [
+        {"designator": "15/33", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 50, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBST",
+      "name": "Base Aérea de Santos - Guarujá",
+      "city": "Guarujá",
+      "uf": "SP",
+      "lat": -23.9280,
+      "lon": -46.3000,
+      "elevation_ft": 10,
+      "runways": [
+        {"designator": "17/35", "lda_m": 1620, "toda_m": 1620, "width_m": 30, "pcn": 35, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SDCO",
+      "name": "Sorocaba",
+      "city": "Sorocaba",
+      "uf": "SP",
+      "lat": -23.4800,
+      "lon": -47.4900,
+      "elevation_ft": 1949,
+      "runways": [
+        {"designator": "12/30", "lda_m": 1800, "toda_m": 1800, "width_m": 30, "pcn": 30, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBCG",
+      "name": "Antônio João",
+      "city": "Campo Grande",
+      "uf": "MS",
+      "lat": -20.4687,
+      "lon": -54.6726,
+      "elevation_ft": 1833,
+      "runways": [
+        {"designator": "15/33", "lda_m": 2600, "toda_m": 2600, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBCY",
+      "name": "Marechal Rondon",
+      "city": "Várzea Grande",
+      "uf": "MT",
+      "lat": -15.6530,
+      "lon": -56.1167,
+      "elevation_ft": 617,
+      "runways": [
+        {"designator": "17/35", "lda_m": 2500, "toda_m": 2500, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBMN",
+      "name": "Eduardo Gomes",
+      "city": "Manaus",
+      "uf": "AM",
+      "lat": -3.0386,
+      "lon": -60.0497,
+      "elevation_ft": 265,
+      "runways": [
+        {"designator": "10/28", "lda_m": 2700, "toda_m": 2700, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBBE",
+      "name": "Val de Cans",
+      "city": "Belém",
+      "uf": "PA",
+      "lat": -1.3792,
+      "lon": -48.4762,
+      "elevation_ft": 54,
+      "runways": [
+        {"designator": "06/24", "lda_m": 2500, "toda_m": 2500, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs", "meteorology"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBTE",
+      "name": "Senador Petrônio Portela",
+      "city": "Teresina",
+      "uf": "PI",
+      "lat": -5.0599,
+      "lon": -42.8238,
+      "elevation_ft": 220,
+      "runways": [
+        {"designator": "12/30", "lda_m": 2500, "toda_m": 2500, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBMO",
+      "name": "Zumbi dos Palmares",
+      "city": "Maceió",
+      "uf": "AL",
+      "lat": -9.5109,
+      "lon": -35.7917,
+      "elevation_ft": 387,
+      "runways": [
+        {"designator": "12/30", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBIL",
+      "name": "Jorge Amado",
+      "city": "Ilhéus",
+      "uf": "BA",
+      "lat": -14.8160,
+      "lon": -39.0335,
+      "elevation_ft": 15,
+      "runways": [
+        {"designator": "14/32", "lda_m": 1750, "toda_m": 1750, "width_m": 30, "pcn": 32, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBPS",
+      "name": "Porto Seguro",
+      "city": "Porto Seguro",
+      "uf": "BA",
+      "lat": -16.4385,
+      "lon": -39.0808,
+      "elevation_ft": 164,
+      "runways": [
+        {"designator": "15/33", "lda_m": 1800, "toda_m": 1800, "width_m": 30, "pcn": 30, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBLO",
+      "name": "Governador José Richa",
+      "city": "Londrina",
+      "uf": "PR",
+      "lat": -23.3335,
+      "lon": -51.1301,
+      "elevation_ft": 1867,
+      "runways": [
+        {"designator": "13/31", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBMG",
+      "name": "Silvio Name Júnior",
+      "city": "Maringá",
+      "uf": "PR",
+      "lat": -23.4792,
+      "lon": -52.0121,
+      "elevation_ft": 1788,
+      "runways": [
+        {"designator": "14/32", "lda_m": 2000, "toda_m": 2000, "width_m": 30, "pcn": 38, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBIP",
+      "name": "Usiminas",
+      "city": "Ipatinga",
+      "uf": "MG",
+      "lat": -19.4706,
+      "lon": -42.4878,
+      "elevation_ft": 784,
+      "runways": [
+        {"designator": "15/33", "lda_m": 1500, "toda_m": 1500, "width_m": 30, "pcn": 28, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": false,
+      "has_lighting": false,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBMK",
+      "name": "Mário Ribeiro",
+      "city": "Montes Claros",
+      "uf": "MG",
+      "lat": -16.7069,
+      "lon": -43.8189,
+      "elevation_ft": 2191,
+      "runways": [
+        {"designator": "14/32", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBSG",
+      "name": "Governador Aluízio Alves",
+      "city": "Natal",
+      "uf": "RN",
+      "lat": -5.9114,
+      "lon": -35.3747,
+      "elevation_ft": 171,
+      "runways": [
+        {"designator": "17/35", "lda_m": 2804, "toda_m": 2804, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling", "customs"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBGP",
+      "name": "Comandante Kraemer",
+      "city": "São Paulo",
+      "uf": "SP",
+      "lat": -23.1826,
+      "lon": -46.9557,
+      "elevation_ft": 2648,
+      "runways": [
+        {"designator": "15/33", "lda_m": 1830, "toda_m": 1830, "width_m": 30, "pcn": 30, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": false,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBJV",
+      "name": "Lauro Carneiro de Loyola",
+      "city": "Joinville",
+      "uf": "SC",
+      "lat": -26.2245,
+      "lon": -48.7983,
+      "elevation_ft": 15,
+      "runways": [
+        {"designator": "13/31", "lda_m": 2000, "toda_m": 2000, "width_m": 30, "pcn": 38, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBCH",
+      "name": "Serafin Enoss Bertaso",
+      "city": "Chapecó",
+      "uf": "SC",
+      "lat": -27.1342,
+      "lon": -52.6561,
+      "elevation_ft": 2146,
+      "runways": [
+        {"designator": "12/30", "lda_m": 1900, "toda_m": 1900, "width_m": 30, "pcn": 35, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBPV",
+      "name": "Governador Jorge Teixeira de Oliveira",
+      "city": "Porto Velho",
+      "uf": "RO",
+      "lat": -8.7129,
+      "lon": -63.9023,
+      "elevation_ft": 290,
+      "runways": [
+        {"designator": "07/25", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBAR",
+      "name": "Santa Maria",
+      "city": "Aracaju",
+      "uf": "SE",
+      "lat": -10.9847,
+      "lon": -37.0703,
+      "elevation_ft": 23,
+      "runways": [
+        {"designator": "11/29", "lda_m": 2000, "toda_m": 2000, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "HJ",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBMC",
+      "name": "Cláudio",
+      "city": "Macaé",
+      "uf": "RJ",
+      "lat": -22.3400,
+      "lon": -41.7660,
+      "elevation_ft": 11,
+      "runways": [
+        {"designator": "14/32", "lda_m": 1800, "toda_m": 1800, "width_m": 30, "pcn": 28, "surface": "ASPH"}
+      ],
+      "iap_available": ["RNP"],
+      "has_fuel": true,
+      "has_lighting": false,
+      "operating_hours": "HJ",
+      "services": [],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    },
+    {
+      "icao": "SBVT",
+      "name": "Eurico de Aguiar Salles",
+      "city": "Vitória",
+      "uf": "ES",
+      "lat": -20.2583,
+      "lon": -40.2863,
+      "elevation_ft": 11,
+      "runways": [
+        {"designator": "12/30", "lda_m": 1830, "toda_m": 1830, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+      ],
+      "iap_available": ["ILS", "RNP", "VOR"],
+      "has_fuel": true,
+      "has_lighting": true,
+      "operating_hours": "H24",
+      "services": ["handling"],
+      "airac_cycle": "2613",
+      "airac_effective_date": "2026-11-27"
+    }
+  ]
+}

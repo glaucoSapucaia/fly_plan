@@ -10,11 +10,13 @@ from dispatch.models.flight import Flight
 from dispatch.services.equipment import missing_for_ifr
 from dispatch.services.calibration import CalibrationResult
 from dispatch.services.calibration import calibrate as run_calibration
-from dispatch.services.equipment import missing_for_ifr
 from dispatch.services.fuel import FuelPlanner
 from dispatch.services.units import hhmm, liters_to_kg, parse_hhmm
 from dispatch.services.weights import compute_weights
 from dispatch.storage.repo import AircraftRepository
+from airports.services.alternate import AlternateFinder
+from airports.storage.repo import AirportRepository as AirportsRepo
+from airports.cli import airport_app
 
 app = typer.Typer(
     help="flyplan - planejamento de voo (Modulo 1: combustivel minimo).",
@@ -22,6 +24,7 @@ app = typer.Typer(
 )
 aircraft_app = typer.Typer(no_args_is_help=True)
 app.add_typer(aircraft_app, name="aircraft")
+app.add_typer(airport_app, name="airport")
 
 
 # -- aeronaves -------------------------------------------------------------
@@ -190,6 +193,31 @@ def plan(
             )
             raise typer.Exit(code=3)
 
+    # Sugestão automática de alternativa IFR quando não informada pelo piloto
+    suggested_alternate: str | None = None
+    if rules == "ifr" and not alternate:
+        try:
+            airports_repo = AirportsRepo()
+            if airports_repo.stale_warning:
+                rich.print(f"[yellow]{airports_repo.stale_warning}[/]")
+            finder = AlternateFinder(airports_repo)
+            candidate = finder.suggest(destination, aircraft)
+            if candidate:
+                alternate = candidate.airport.icao
+                suggested_alternate = alternate
+                rich.print(
+                    f"[cyan]Alternativa sugerida automaticamente: "
+                    f"{candidate.airport.icao} ({candidate.airport.name}) "
+                    f"— {candidate.distance_nm:.0f} NM, IAP: {', '.join(candidate.iap_match)}[/]"
+                )
+            else:
+                rich.print(
+                    "[yellow]Nenhuma alternativa IFR elegível encontrada no raio. "
+                    "Informe --alternate manualmente.[/]"
+                )
+        except Exception as exc:
+            rich.print(f"[yellow]Busca de alternativa indisponível: {exc}[/]")
+
     flight = Flight(
         registration=aircraft.registration,
         origin=origin,
@@ -218,7 +246,8 @@ def plan(
     header.add_row("Voo", f"{flight.origin} -> {flight.destination} | {flight.rules.upper()} {flight.period}")
     header.add_row("EOBT (UTC)", flight.eobt.strftime("%Y-%m-%d %H:%M"))
     if flight.alternate:
-        header.add_row("Alternativa", f"{flight.destination} -> {flight.alternate}")
+        label = "Alternativa (auto)" if suggested_alternate else "Alternativa"
+        header.add_row(label, f"{flight.destination} -> {flight.alternate}")
     header.add_row("Distancia", f"{fuel_plan.main_leg.distance_nm:.0f} NM")
     header.add_row("EET", hhmm(fuel_plan.eet_min))
     header.add_row("Autonomia", hhmm(endurance_min))
