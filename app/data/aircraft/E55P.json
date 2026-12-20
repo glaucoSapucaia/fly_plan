@@ -24,7 +24,7 @@
     "descent_time_min": 20,
     "descent_distance_nm": 100,
     "taxi_time_min": 8,
-    "fuel_density_kg_per_l": 0.80
+    "fuel_density_kg_per_l": 0.8
   },
   "weights": {
     "empty_kg": 5150,
@@ -35,5 +35,10 @@
   },
   "arms": {},
   "cg_envelope": [],
-  "equipment": ["GNSS", "VOR", "DME"]
+  "equipment": [
+    "DME",
+    "GNSS",
+    "ILS",
+    "VOR"
+  ]
 }

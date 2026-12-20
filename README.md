@@ -8,6 +8,8 @@ EFB Brasil — planejamento de voo para aviação geral brasileira, VFR e IFR, p
   - `docs/dispatch/dispatch-entrada-de-dados.md` — especificação do módulo de despacho (Fase 1);
   - `docs/dispatch/dispatch-implementacao.md` — resumo da implementação entregue (rounds 1 e 2);
   - `docs/dispatch/dispatch-calibracao.md` — coleta de voos reais e ajuste do cadastro;
+  - `docs/airports/airports-planejamento.md` — planejamento do módulo de aeródromos (Módulo 2);
+  - `docs/airports/airports-implementacao.md` — relatório de implementação do Módulo 2;
   - `docs/fase1.txt`, `docs/completo.txt` — PRD da Fase 1 e escopo completo do produto.
 - `app/` — código, um pacote por módulo de domínio, ambiente uv na própria pasta, com
   README de uso em `app/README.md`:
