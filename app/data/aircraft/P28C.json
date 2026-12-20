@@ -1,0 +1,36 @@
+{
+  "registration": "P28C",
+  "model": "Piper PA-28-140 Cherokee",
+  "engine_type": "piston",
+  "category": "A",
+  "vs_kt": 44,
+  "vx_kt": 70,
+  "vy_kt": 79,
+  "vref_kt": 63,
+  "service_ceiling_ft": 12700,
+  "climb_rate_fpm": 660,
+  "fuel": {
+    "taxi_lph": 9,
+    "climb_lph": 38,
+    "cruise_lph": 34,
+    "descent_lph": 14,
+    "holding_lph": 30,
+    "cruise_tas_kt": 115,
+    "climb_time_min": 11,
+    "climb_distance_nm": 12,
+    "descent_time_min": 10,
+    "descent_distance_nm": 13,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 590,
+    "mtow_kg": 975,
+    "mlw_kg": 975,
+    "mzfw_kg": 920,
+    "fuel_capacity_l": 144
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["VOR"]
+}

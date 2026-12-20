@@ -1,0 +1,41 @@
+{
+  "registration": "B350",
+  "model": "Beechcraft King Air 350",
+  "engine_type": "turboprop",
+  "category": "B",
+  "vs_kt": 85,
+  "vx_kt": 96,
+  "vy_kt": 120,
+  "vref_kt": 107,
+  "v1_kt": 100,
+  "vr_kt": 107,
+  "v2_kt": 116,
+  "vyse_kt": 120,
+  "service_ceiling_ft": 35000,
+  "single_engine_ceiling_ft": 15300,
+  "climb_rate_fpm": 2800,
+  "fuel": {
+    "taxi_lph": 110,
+    "climb_lph": 560,
+    "cruise_lph": 340,
+    "descent_lph": 170,
+    "holding_lph": 280,
+    "cruise_tas_kt": 300,
+    "climb_time_min": 22,
+    "climb_distance_nm": 60,
+    "descent_time_min": 22,
+    "descent_distance_nm": 60,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 4580,
+    "mtow_kg": 6804,
+    "mlw_kg": 6350,
+    "mzfw_kg": 5900,
+    "fuel_capacity_l": 2765
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

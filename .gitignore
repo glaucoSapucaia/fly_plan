@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kiro chats
+/chats
+
+# Others
+/feedback_cliente

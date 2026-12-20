@@ -126,7 +126,9 @@ class FuelPlanner:
             (self.flight.rules, self.flight.period)
         ]
         reserve_l = self.aircraft.fuel.holding_lph * (reserve_minutes / 60)
-        contingency_l = 0.10 * main.total_l
+        # RBAC 91: contingência de 10% só se aplica à aviação comercial (RBAC 121/135).
+        # Aviação geral VFR operando sob RBAC 91 não exige contingência.
+        contingency_l = 0.10 * main.total_l if self.flight.rules == "ifr" else 0.0
 
         return FuelPlan(
             main_leg=main,

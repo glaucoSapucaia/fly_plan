@@ -6,9 +6,11 @@ EFB Brasil — planejamento de voo para aviação geral brasileira, VFR e IFR, p
 
 - `docs/` — planos e especificações por módulo:
   - `docs/dispatch/dispatch-entrada-de-dados.md` — especificação do módulo de despacho (Fase 1);
-  - `docs/dispatch/dispatch-implementacao.md` — resumo da implementação entregue;
+  - `docs/dispatch/dispatch-implementacao.md` — resumo da implementação entregue (rounds 1 e 2);
+  - `docs/dispatch/dispatch-calibracao.md` — coleta de voos reais e ajuste do cadastro;
   - `docs/fase1.txt`, `docs/completo.txt` — PRD da Fase 1 e escopo completo do produto.
-- `app/` — código, um pacote por módulo de domínio, ambiente uv na própria pasta:
+- `app/` — código, um pacote por módulo de domínio, ambiente uv na própria pasta, com
+  README de uso em `app/README.md`:
   - `app/dispatch/` — cadastro de aeronave, entrada do voo, combustível mínimo RBAC 91,
     pesos previstos e CLI `flyplan`;
   - `app/tests/dispatch/` — testes do módulo;
@@ -19,9 +21,12 @@ EFB Brasil — planejamento de voo para aviação geral brasileira, VFR e IFR, p
 ```bash
 cd app
 uv sync
+uv run flyplan aircraft add          # cadastro guiado de uma matrícula
 uv run flyplan aircraft list
 uv run flyplan plan --aircraft PR-ABC --from SBSP --to SBRJ --eobt 2026-12-11T12:00 \
   --rules vfr --period day --pilot 80 --pax 75 --bag 10
+uv run flyplan plan --aircraft PR-ABC --from SBSP --to SBKP --eobt 2026-12-11T12:00 \
+  --rules ifr --period day --alternate SBGR --pilot 80
 ```
 
 Stack: Python 3.12 gerenciado por `uv`, `pydantic`, `typer`, `rich`, `pytest`.

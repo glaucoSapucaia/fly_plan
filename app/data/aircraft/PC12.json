@@ -1,0 +1,39 @@
+{
+  "registration": "PC12",
+  "model": "Pilatus PC-12/47E",
+  "engine_type": "turboprop",
+  "category": "B",
+  "vs_kt": 65,
+  "vx_kt": 80,
+  "vy_kt": 110,
+  "vref_kt": 95,
+  "v1_kt": 75,
+  "vr_kt": 85,
+  "v2_kt": 105,
+  "service_ceiling_ft": 30000,
+  "climb_rate_fpm": 1800,
+  "fuel": {
+    "taxi_lph": 80,
+    "climb_lph": 380,
+    "cruise_lph": 270,
+    "descent_lph": 120,
+    "holding_lph": 220,
+    "cruise_tas_kt": 270,
+    "climb_time_min": 22,
+    "climb_distance_nm": 55,
+    "descent_time_min": 20,
+    "descent_distance_nm": 55,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 2900,
+    "mtow_kg": 4740,
+    "mlw_kg": 4500,
+    "mzfw_kg": 4200,
+    "fuel_capacity_l": 1739
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

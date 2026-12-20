@@ -1,0 +1,36 @@
+{
+  "registration": "P28A",
+  "model": "Piper PA-28-181 Archer III",
+  "engine_type": "piston",
+  "category": "A",
+  "vs_kt": 49,
+  "vx_kt": 64,
+  "vy_kt": 76,
+  "vref_kt": 63,
+  "service_ceiling_ft": 14000,
+  "climb_rate_fpm": 667,
+  "fuel": {
+    "taxi_lph": 10,
+    "climb_lph": 44,
+    "cruise_lph": 40,
+    "descent_lph": 16,
+    "holding_lph": 38,
+    "cruise_tas_kt": 120,
+    "climb_time_min": 11,
+    "climb_distance_nm": 13,
+    "descent_time_min": 11,
+    "descent_distance_nm": 15,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 767,
+    "mtow_kg": 1157,
+    "mlw_kg": 1157,
+    "mzfw_kg": 1090,
+    "fuel_capacity_l": 182
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR"]
+}

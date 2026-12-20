@@ -1,0 +1,39 @@
+{
+  "registration": "PC24",
+  "model": "Pilatus PC-24",
+  "engine_type": "jet",
+  "category": "B",
+  "vs_kt": 84,
+  "vx_kt": 100,
+  "vy_kt": 130,
+  "vref_kt": 108,
+  "v1_kt": 102,
+  "vr_kt": 108,
+  "v2_kt": 118,
+  "service_ceiling_ft": 45000,
+  "climb_rate_fpm": 4000,
+  "fuel": {
+    "taxi_lph": 120,
+    "climb_lph": 1100,
+    "cruise_lph": 790,
+    "descent_lph": 300,
+    "holding_lph": 630,
+    "cruise_tas_kt": 440,
+    "climb_time_min": 20,
+    "climb_distance_nm": 100,
+    "descent_time_min": 20,
+    "descent_distance_nm": 100,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 5300,
+    "mtow_kg": 8300,
+    "mlw_kg": 7900,
+    "mzfw_kg": 7400,
+    "fuel_capacity_l": 2900
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

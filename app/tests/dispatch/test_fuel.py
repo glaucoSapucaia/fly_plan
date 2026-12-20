@@ -24,17 +24,18 @@ def test_vfr_day_is_leg_plus_30min(aircraft) -> None:
 
     assert plan.reserve_minutes == 30
     assert plan.reserve_l == pytest.approx(aircraft.fuel.cruise_lph * 0.5)
-    assert plan.contingency_l == pytest.approx(0.10 * main.total_l)
+    # VFR não exige contingência (RBAC 91 — aviação geral)
+    assert plan.contingency_l == 0.0
     assert plan.alternate_leg is None
-    assert plan.minimum_l == pytest.approx(
-        main.total_l + plan.reserve_l + plan.contingency_l
-    )
+    assert plan.minimum_l == pytest.approx(main.total_l + plan.reserve_l)
 
 
 def test_vfr_night_reserve_is_45min(aircraft) -> None:
     plan = FuelPlanner(aircraft, make_flight(period="night")).plan()
     assert plan.reserve_minutes == 45
     assert plan.reserve_l == pytest.approx(aircraft.fuel.cruise_lph * 0.75)
+    # VFR noturno também sem contingência
+    assert plan.contingency_l == 0.0
 
 
 def test_ifr_includes_alternate_and_45min(aircraft) -> None:

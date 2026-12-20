@@ -1,0 +1,36 @@
+{
+  "registration": "SR22T",
+  "model": "Cirrus SR22T",
+  "engine_type": "piston",
+  "category": "A",
+  "vs_kt": 60,
+  "vx_kt": 78,
+  "vy_kt": 95,
+  "vref_kt": 80,
+  "service_ceiling_ft": 25000,
+  "climb_rate_fpm": 1400,
+  "fuel": {
+    "taxi_lph": 15,
+    "climb_lph": 85,
+    "cruise_lph": 68,
+    "descent_lph": 25,
+    "holding_lph": 60,
+    "cruise_tas_kt": 183,
+    "climb_time_min": 12,
+    "climb_distance_nm": 20,
+    "descent_time_min": 15,
+    "descent_distance_nm": 25,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 1020,
+    "mtow_kg": 1633,
+    "mlw_kg": 1542,
+    "mzfw_kg": 1500,
+    "fuel_capacity_l": 348
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR"]
+}

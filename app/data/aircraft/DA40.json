@@ -1,0 +1,36 @@
+{
+  "registration": "DA40",
+  "model": "Diamond DA40 NG",
+  "engine_type": "piston",
+  "category": "A",
+  "vs_kt": 47,
+  "vx_kt": 60,
+  "vy_kt": 76,
+  "vref_kt": 61,
+  "service_ceiling_ft": 16400,
+  "climb_rate_fpm": 1070,
+  "fuel": {
+    "taxi_lph": 8,
+    "climb_lph": 28,
+    "cruise_lph": 22,
+    "descent_lph": 10,
+    "holding_lph": 20,
+    "cruise_tas_kt": 148,
+    "climb_time_min": 10,
+    "climb_distance_nm": 12,
+    "descent_time_min": 10,
+    "descent_distance_nm": 15,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.84
+  },
+  "weights": {
+    "empty_kg": 820,
+    "mtow_kg": 1310,
+    "mlw_kg": 1310,
+    "mzfw_kg": 1240,
+    "fuel_capacity_l": 148
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR"]
+}

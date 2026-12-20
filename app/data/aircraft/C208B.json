@@ -1,0 +1,36 @@
+{
+  "registration": "C208B",
+  "model": "Cessna 208B Grand Caravan EX",
+  "engine_type": "turboprop",
+  "category": "A",
+  "vs_kt": 61,
+  "vx_kt": 85,
+  "vy_kt": 104,
+  "vref_kt": 85,
+  "service_ceiling_ft": 25000,
+  "climb_rate_fpm": 975,
+  "fuel": {
+    "taxi_lph": 60,
+    "climb_lph": 290,
+    "cruise_lph": 230,
+    "descent_lph": 100,
+    "holding_lph": 190,
+    "cruise_tas_kt": 175,
+    "climb_time_min": 18,
+    "climb_distance_nm": 30,
+    "descent_time_min": 18,
+    "descent_distance_nm": 32,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 2145,
+    "mtow_kg": 3969,
+    "mlw_kg": 3969,
+    "mzfw_kg": 3742,
+    "fuel_capacity_l": 1053
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR"]
+}

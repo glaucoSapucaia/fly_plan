@@ -1,0 +1,39 @@
+{
+  "registration": "CJ3",
+  "model": "Cessna Citation CJ3+",
+  "engine_type": "jet",
+  "category": "B",
+  "vs_kt": 83,
+  "vx_kt": 100,
+  "vy_kt": 130,
+  "vref_kt": 108,
+  "v1_kt": 103,
+  "vr_kt": 110,
+  "v2_kt": 120,
+  "service_ceiling_ft": 45000,
+  "climb_rate_fpm": 3680,
+  "fuel": {
+    "taxi_lph": 100,
+    "climb_lph": 920,
+    "cruise_lph": 680,
+    "descent_lph": 260,
+    "holding_lph": 550,
+    "cruise_tas_kt": 416,
+    "climb_time_min": 20,
+    "climb_distance_nm": 95,
+    "descent_time_min": 20,
+    "descent_distance_nm": 95,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.80
+  },
+  "weights": {
+    "empty_kg": 4100,
+    "mtow_kg": 6291,
+    "mlw_kg": 5897,
+    "mzfw_kg": 5500,
+    "fuel_capacity_l": 2300
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

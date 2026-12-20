@@ -1,0 +1,36 @@
+{
+  "registration": "C152",
+  "model": "Cessna 152",
+  "engine_type": "piston",
+  "category": "A",
+  "vs_kt": 40,
+  "vx_kt": 55,
+  "vy_kt": 67,
+  "vref_kt": 54,
+  "service_ceiling_ft": 14700,
+  "climb_rate_fpm": 715,
+  "fuel": {
+    "taxi_lph": 8,
+    "climb_lph": 25,
+    "cruise_lph": 22,
+    "descent_lph": 10,
+    "holding_lph": 20,
+    "cruise_tas_kt": 107,
+    "climb_time_min": 10,
+    "climb_distance_nm": 10,
+    "descent_time_min": 10,
+    "descent_distance_nm": 13,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 500,
+    "mtow_kg": 757,
+    "mlw_kg": 757,
+    "mzfw_kg": 720,
+    "fuel_capacity_l": 114
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["VOR"]
+}

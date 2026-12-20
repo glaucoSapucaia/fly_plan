@@ -1,0 +1,41 @@
+{
+  "registration": "C310R",
+  "model": "Cessna 310R",
+  "engine_type": "piston",
+  "category": "B",
+  "vs_kt": 68,
+  "vx_kt": 80,
+  "vy_kt": 101,
+  "vref_kt": 84,
+  "v1_kt": 74,
+  "vr_kt": 82,
+  "v2_kt": 96,
+  "vyse_kt": 97,
+  "service_ceiling_ft": 20100,
+  "single_engine_ceiling_ft": 11700,
+  "climb_rate_fpm": 1662,
+  "fuel": {
+    "taxi_lph": 20,
+    "climb_lph": 130,
+    "cruise_lph": 108,
+    "descent_lph": 40,
+    "holding_lph": 95,
+    "cruise_tas_kt": 196,
+    "climb_time_min": 13,
+    "climb_distance_nm": 22,
+    "descent_time_min": 14,
+    "descent_distance_nm": 25,
+    "taxi_time_min": 8,
+    "fuel_density_kg_per_l": 0.71
+  },
+  "weights": {
+    "empty_kg": 1540,
+    "mtow_kg": 2495,
+    "mlw_kg": 2381,
+    "mzfw_kg": 2270,
+    "fuel_capacity_l": 568
+  },
+  "arms": {},
+  "cg_envelope": [],
+  "equipment": ["GNSS", "VOR", "DME"]
+}

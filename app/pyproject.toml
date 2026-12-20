@@ -13,6 +13,9 @@ dependencies = [
 dev = [
     "pytest>=8.2",
 ]
+ui = [
+    "streamlit>=1.40",
+]
 
 [project.scripts]
 flyplan = "dispatch.cli:main"
