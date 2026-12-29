@@ -268,6 +268,72 @@ def page_dispatch() -> None:
     except (UnknownAirportV2, UnknownAirport):
         pass  # aeródromo não na base, não bloqueia o despacho
 
+    # -- Meteorologia (Módulo 3) ------------------------------------------------
+    try:
+        from weather.storage.repo import WeatherRepository
+        from weather.services.vfr_checker import VfrChecker
+        from weather.services.ifr_checker import IfrChecker
+        from weather.services.metar_parser import decode_metar_text
+        from weather.services.taf_parser import decode_taf_text
+
+        wx_repo = WeatherRepository()
+        metar_dest = wx_repo.get_metar(destination)
+        taf_dest = wx_repo.get_taf(destination)
+
+        st.subheader("Meteorologia")
+        st.caption("⚠ Dados de protótipo — verificar REDEMET antes do voo")
+
+        if metar_dest:
+            with st.expander(f"METAR {destination} (raw + decodificado)", expanded=True):
+                st.code(metar_dest.raw)
+                st.text(decode_metar_text(metar_dest))
+
+        if rules == "vfr" and metar_dest:
+            try:
+                apt_dest = airports_repo.get(destination)
+                airspace = apt_dest.airspace_class
+            except Exception:
+                airspace = "D"
+            vfr_checker = VfrChecker()
+            result_vfr = vfr_checker.check_metar(metar_dest, period, airspace)  # type: ignore[arg-type]
+            icon_map = {"GO": "🟢", "ATENÇÃO": "🟡", "NO-GO": "🔴"}
+            icon = icon_map.get(result_vfr.status.value, "⚪")
+            if result_vfr.status.value == "NO-GO":
+                st.error(f"{icon} GO/NO-GO VFR [{airspace}]: **{result_vfr.status.value}**")
+                for r in result_vfr.reasons:
+                    st.error(f"  • {r}")
+            elif result_vfr.status.value == "ATENÇÃO":
+                st.warning(f"{icon} GO/NO-GO VFR [{airspace}]: **{result_vfr.status.value}**")
+                for w in result_vfr.warnings:
+                    st.warning(f"  ⚠ {w}")
+            else:
+                st.success(f"{icon} GO/NO-GO VFR [{airspace}]: **{result_vfr.status.value}**")
+
+        if rules == "ifr" and taf_dest and fuel_plan is not None:
+            eta = flight.eobt + dt.timedelta(minutes=fuel_plan.eet_min)
+            if eta.tzinfo is None:
+                eta = eta.replace(tzinfo=dt.timezone.utc)
+            eta_from = eta - dt.timedelta(hours=1)
+            eta_to = eta + dt.timedelta(hours=1)
+            iap_minima = wx_repo.iap_minima_table()
+            ifr_checker = IfrChecker(iap_minima)
+            approaches = ifr_checker.check(destination, taf_dest, eta_from, eta_to, aircraft.category)
+            if approaches:
+                st.subheader(f"Aproximações IFR — {destination}")
+                _ap_icons = {"OPERÁVEL": "🟢", "MARGEM MENOR": "🟡", "NÃO RECOMENDADO": "🟠", "ABAIXO DOS MÍNIMOS": "🔴", "SEM DADOS": "⚪"}
+                st.table({
+                    "Procedimento": [a.procedure for a in approaches],
+                    "Status": [f"{_ap_icons.get(a.status.value,'⚪')} {a.status.value}" for a in approaches],
+                    "Teto TAF (ft)": [a.ceiling_ft if a.ceiling_ft is not None else "—" for a in approaches],
+                    "Vis TAF (m)": [a.vis_m if a.vis_m is not None else "—" for a in approaches],
+                    "Mín. Teto (ft)": [a.min_ceiling_ft if a.min_ceiling_ft is not None else "—" for a in approaches],
+                    "Mín. Vis (m)": [a.min_vis_m if a.min_vis_m is not None else "—" for a in approaches],
+                })
+                with st.expander("TAF decodificado"):
+                    st.text(decode_taf_text(taf_dest))
+    except Exception as _wx_exc:
+        st.info(f"Meteorologia indisponível nesta sessão: {_wx_exc}")
+
     if reasons:
         st.error("NO-GO — " + "; ".join(reasons))
     else:
@@ -540,7 +606,7 @@ def main() -> None:
 
     st.sidebar.caption(
         "Dados locais em app/data/ (FLYPLAN_DATA_DIR para isolamento). "
-        "Meteo e NOTAMs chegam no Módulo 3."
+        "Meteo: dados de protótipo (Módulo 3). NOTAMs chegam no Módulo 4."
     )
 
 

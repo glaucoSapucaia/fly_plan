@@ -50,6 +50,9 @@ class Airport(BaseModel):
     operating_hours: str = ""           # string ROTAER, ex: "HJ" ou "1000-2200"
     services: list[str] = Field(default_factory=list)
 
+    # Classe do espaço aéreo: C = controlado especial, D = controlado, G = não controlado
+    airspace_class: str = "G"
+
     # Metadados do ciclo
     airac_cycle: str = ""               # ex: "2613"
     airac_effective_date: str = ""      # ISO date string, ex: "2026-11-27"

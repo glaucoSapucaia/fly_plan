@@ -13,7 +13,7 @@ conforme `app/.python-version`.
 ```bash
 cd app
 uv sync
-uv run pytest            # testes unitarios (29 casos)
+uv run pytest            # testes unitarios (110 casos: dispatch, airports, weather)
 ```
 
 ## Módulos
@@ -21,10 +21,11 @@ uv run pytest            # testes unitarios (29 casos)
 | Pacote         | Função                                                                     |
 |----------------|----------------------------------------------------------------------------|
 | `dispatch/`    | Cadastro de aeronave, entrada do voo, combustível mínimo RBAC 91, pesos previstos, cheque de equipamento IFR e calibração contra voo real. |
+| `airports/`    | Base ROTAER (40 aeródromos, ciclo AIRAC), checagem de pista (comprimento, PCN, largura) e alternativas IFR por equipamento. |
+| `weather/`     | METAR/TAF de protótipo com decodificação em claro, GO/NO-GO VFR por classe de espaço aéreo e turno, e viabilidade de aproximação IFR por procedimento e categoria. |
 
-Próximos módulos previstos (Fase 1): `airports` (base ROTAER + sugestão automática de
-alternativa), `weather` (METAR/TAF + GO/NO-GO), `wb` (peso e balanceamento completo),
-`fpl` (plano de voo ICAO texto).
+Próximos módulos previstos (Fase 1): `wb` (peso e balanceamento completo) e `fpl`
+(plano de voo ICAO texto).
 
 ## CLI `flyplan`
 
@@ -58,8 +59,8 @@ uv run flyplan plan --aircraft PR-ABC --from SBSP --to SBKP --eobt 2026-12-11T12
 
 Saída: cabeçalho do voo (distância great-circle, EET, autonomia), tabela de combustível
 por fase com reserva final (30/45 min conforme turno/regra), contingência de 10%, mínimo,
-EXTRA destacado e total a decolar em L/kg, e tabela de pesos previstos ZFW/TOW/LW com
-status contra MTOW/MLW/MZFW.
+EXTRA destacado e total a decolar em L/kg, tabela de pesos previstos ZFW/TOW/LW com
+status contra MTOW/MLW/MZFW, e bloco Meteorologia (Módulo 3) conforme a regra do voo.
 
 Códigos de saída do `plan`:
 
@@ -85,10 +86,31 @@ Compara planejado x observado (combustível total a decolar e EET) e falha com c
 se os desvios excederem ±10% de combustível ou ±5 min de EET. O passo a passo de coleta e
 ajuste está em `docs/dispatch/dispatch-calibracao.md`.
 
+### Meteorologia (Módulo 3)
+
+Dados de protótipo em `app/data/weather/` (METAR, TAF e mínimos IAP por
+aeródromo/procedimento/categoria); sem chamadas de rede.
+
+```bash
+uv run flyplan weather metar SBSP          # METAR raw + decodificação em claro
+uv run flyplan weather taf SBPA             # TAF com grupos TEMPO/BECMG/PROB decodificados
+uv run flyplan weather check --aircraft PR-ABC --from SBSP --to SBRJ \
+  --eobt 2026-12-29T12:00 --rules vfr --period day
+uv run flyplan weather check --aircraft PR-ABC --from SBSP --to SBKP \
+  --eobt 2026-12-29T12:00 --rules ifr --period day
+```
+
+O `flyplan plan` e a página Despachar do Streamlit exibem o bloco Meteorologia
+(METAR do destino, GO/NO-GO VFR ou tabela de aproximações IFR) sobre os mesmos
+dados. Detalhes e pendências: `docs/weather/weather-implementacao.md`; plano de
+testes manuais da UI: `docs/weather/weather-testes-manuais.md`.
+
 ## Testes
 
 `app/tests/<modulo>/` — os testes do módulo `dispatch` cobrem validações de modelo, regras
 de combustível RBAC 91 (30/45 min, alternativa, contingência 10%), pesos e limites,
 geometria contra pares conhecidos, equipamento mínimo IFR, cadastro guiado via CLI e
-calibração. Testes de integração/e2e futuros devem ser marcados com
-`@pytest.mark.integration` para ficarem fora do CI de PR.
+calibração. Os módulos `airports` (ROTAER, checagem de pista, alternativas) e `weather`
+(parsers METAR/TAF, GO/NO-GO VFR, viabilidade IAP, tabela de mínimos real) têm suites
+próprias espelhadas na mesma estrutura. Testes de integração/e2e futuros devem ser
+marcados com `@pytest.mark.integration` para ficarem fora do CI de PR.
