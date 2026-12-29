@@ -160,6 +160,27 @@ def aircraft_show(registration: str = typer.Argument(...)) -> None:
         raise typer.Exit(code=1)
     rich.print(aircraft)
 
+    # Balanceamento (Módulo 4): braços e envelope quando cadastrados
+    if aircraft.arms:
+        rich.print("\n[bold]Braços por estação (in)[/]")
+        arms_table = rich.table.Table("Estação", "Braço (in)")
+        for station, arm in aircraft.arms.items():
+            if station.endswith("_seats"):
+                continue  # capacidade, não braço
+            arms_table.add_row(station, f"{arm}")
+        rich.print(arms_table)
+    if aircraft.cg_envelope:
+        rich.print("[bold]Envelope de CG (kg × in)[/]")
+        env_table = rich.table.Table("Peso (kg)", "CG (in)")
+        for vertex in aircraft.cg_envelope:
+            env_table.add_row(f"{vertex.get('weight_kg')}", f"{vertex.get('cg_in')}")
+        rich.print(env_table)
+    if not aircraft.arms or not aircraft.cg_envelope:
+        rich.print(
+            "[yellow]⚠ cadastro sem braços/envelope de balanceamento — "
+            "cheque de CG não avaliado no plano[/]"
+        )
+
 
 # -- despacho ----------------------------------------------------------------
 
@@ -291,13 +312,51 @@ def plan(
         )
     rich.print(weight_table)
 
+    # -- Peso e balanceamento (Módulo 4) ----------------------------------------
+    from wb.services.planner import BalancePlanner
+    from wb.models.balance import BalanceStatus
+
+    balance = BalancePlanner().plan(
+        aircraft, flight, block_l, burn_to_dest_l, weight_summary=weights
+    )
+
+    rich.print("\n[bold]Peso e balanceamento[/]")
+    if balance.status == BalanceStatus.NO_ENVELOPE:
+        for w in balance.warnings:
+            rich.print(f"[yellow]⚠ {w}[/]")
+        for r in balance.reasons:
+            rich.print(f"[red]✗ {r}[/]")
+    else:
+        station_table = rich.table.Table("Estação", "Peso (kg)", "Braço (in)", "Momento (kg·in)")
+        for s in balance.stations:
+            station_table.add_row(s.label, f"{s.weight_kg:.1f}", f"{s.arm_in:.1f}", f"{s.moment_kg_in:.0f}")
+        rich.print(station_table)
+
+        phase_table = rich.table.Table("Fase", "Peso (kg)", "CG (in)", "Mín. diant. (in)", "Máx. tras. (in)", "Status")
+        for p in balance.phases:
+            inside = p.inside is not False
+            status = "[green]OK[/]" if inside else "[red]FORA[/]"
+            phase_table.add_row(
+                p.phase,
+                f"{p.weight_kg:.1f}",
+                f"{p.cg_in:.2f}" if p.cg_in is not None else "—",
+                f"{p.fwd_limit_in:.2f}" if p.fwd_limit_in is not None else "—",
+                f"{p.aft_limit_in:.2f}" if p.aft_limit_in is not None else "—",
+                status,
+            )
+        rich.print(phase_table)
+        for r in balance.reasons:
+            rich.print(f"[red]✗ {r}[/]")
+        for s in balance.suggestions:
+            rich.print(f"[cyan]→ sugestão: {s}[/]")
+
     if block_l > aircraft.weights.fuel_capacity_l:
         rich.print(
             f"[red]Total a decolar excede capacidade utilizavel "
             f"({aircraft.weights.fuel_capacity_l:.0f} L)[/]"
         )
         raise typer.Exit(code=1)
-    if not weights.ok:
+    if not weights.ok or balance.status in (BalanceStatus.OUT_FWD, BalanceStatus.OUT_AFT):
         raise typer.Exit(code=2)
 
     # -- Meteorologia (Módulo 3) ------------------------------------------------
