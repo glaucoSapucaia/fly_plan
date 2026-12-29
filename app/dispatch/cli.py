@@ -17,6 +17,7 @@ from dispatch.storage.repo import AircraftRepository
 from airports.services.alternate import AlternateFinder
 from airports.storage.repo import AirportRepository as AirportsRepo
 from airports.cli import airport_app
+from weather.cli import weather_app
 
 app = typer.Typer(
     help="flyplan - planejamento de voo (Modulo 1: combustivel minimo).",
@@ -25,6 +26,7 @@ app = typer.Typer(
 aircraft_app = typer.Typer(no_args_is_help=True)
 app.add_typer(aircraft_app, name="aircraft")
 app.add_typer(airport_app, name="airport")
+app.add_typer(weather_app, name="weather")
 
 
 # -- aeronaves -------------------------------------------------------------
@@ -297,6 +299,70 @@ def plan(
         raise typer.Exit(code=1)
     if not weights.ok:
         raise typer.Exit(code=2)
+
+    # -- Meteorologia (Módulo 3) ------------------------------------------------
+    try:
+        from weather.storage.repo import WeatherRepository
+        from weather.services.vfr_checker import VfrChecker
+        from weather.services.ifr_checker import IfrChecker
+        from weather.services.metar_parser import decode_metar_text
+
+        wx_repo = WeatherRepository()
+        metar_orig = wx_repo.get_metar(origin)
+        metar_dest = wx_repo.get_metar(destination)
+        taf_dest = wx_repo.get_taf(destination)
+
+        rich.print("\n[bold]Meteorologia[/]")
+        rich.print("[yellow]⚠ Dados de protótipo — verificar REDEMET antes do voo[/]")
+
+        if metar_orig:
+            rich.print(f"\nMETAR {origin}: {metar_orig.raw}")
+        if metar_dest:
+            rich.print(f"METAR {destination}: {metar_dest.raw}")
+
+        airports_repo2 = AirportsRepo()
+
+        if rules == "vfr" and metar_dest:
+            try:
+                apt_dest = airports_repo2.get(destination)
+                airspace = apt_dest.airspace_class
+            except Exception:
+                airspace = "D"
+            vfr_checker = VfrChecker()
+            result_vfr = vfr_checker.check_metar(metar_dest, period, airspace)  # type: ignore[arg-type]
+            icon = {"GO": "🟢", "ATENÇÃO": "🟡", "NO-GO": "🔴"}.get(result_vfr.status.value, "⚪")
+            rich.print(f"\n{icon} GO/NO-GO VFR {destination} [{airspace}]: [bold]{result_vfr.status.value}[/]")
+            for r in result_vfr.reasons:
+                rich.print(f"  ✗ {r}")
+            for w in result_vfr.warnings:
+                rich.print(f"  ⚠ {w}")
+
+        if rules == "ifr" and taf_dest:
+            eta = flight.eobt + dt.timedelta(minutes=fuel_plan.eet_min)
+            if eta.tzinfo is None:
+                eta = eta.replace(tzinfo=dt.timezone.utc)
+            eta_from = eta - dt.timedelta(hours=1)
+            eta_to = eta + dt.timedelta(hours=1)
+            iap_minima = wx_repo.iap_minima_table()
+            ifr_checker = IfrChecker(iap_minima)
+            approaches = ifr_checker.check(destination, taf_dest, eta_from, eta_to, aircraft.category)
+            if approaches:
+                rich.print(f"\n[bold]Aproximações IFR — {destination}[/]")
+                ap_table = rich.table.Table("Procedimento", "Status", "Teto TAF", "Vis TAF", "Mín. Teto", "Mín. Vis")
+                _ap_icons = {"OPERÁVEL": "🟢", "MARGEM MENOR": "🟡", "NÃO RECOMENDADO": "🟠", "ABAIXO DOS MÍNIMOS": "🔴", "SEM DADOS": "⚪"}
+                for ap in approaches:
+                    ap_icon = _ap_icons.get(ap.status.value, "⚪")
+                    ap_table.add_row(
+                        ap.procedure,
+                        f"{ap_icon} {ap.status.value}",
+                        f"{ap.ceiling_ft} ft" if ap.ceiling_ft is not None else "—",
+                        f"{ap.vis_m} m" if ap.vis_m is not None else "—",
+                        f"{ap.min_ceiling_ft} ft" if ap.min_ceiling_ft is not None else "—",
+                        f"{ap.min_vis_m} m" if ap.min_vis_m is not None else "—",
+                    )
+                rich.print(ap_table)
+    except Exception as _wx_exc:
+        rich.print(f"[yellow]Meteo indisponível: {_wx_exc}[/]")
 
 
 @app.command()

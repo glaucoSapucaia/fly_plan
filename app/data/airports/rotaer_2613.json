@@ -12,16 +12,39 @@
       "lon": -46.6554,
       "elevation_ft": 2631,
       "runways": [
-        {"designator": "17R/35L", "lda_m": 1900, "toda_m": 1940, "width_m": 45, "pcn": 68, "surface": "ASPH"},
-        {"designator": "17L/35R", "lda_m": 1435, "toda_m": 1480, "width_m": 45, "pcn": 68, "surface": "ASPH"}
+        {
+          "designator": "17R/35L",
+          "lda_m": 1900,
+          "toda_m": 1940,
+          "width_m": 45,
+          "pcn": 68,
+          "surface": "ASPH"
+        },
+        {
+          "designator": "17L/35R",
+          "lda_m": 1435,
+          "toda_m": 1480,
+          "width_m": 45,
+          "pcn": 68,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBGR",
@@ -32,16 +55,40 @@
       "lon": -46.4731,
       "elevation_ft": 2459,
       "runways": [
-        {"designator": "09L/27R", "lda_m": 3000, "toda_m": 3700, "width_m": 60, "pcn": 80, "surface": "ASPH"},
-        {"designator": "09R/27L", "lda_m": 3700, "toda_m": 3700, "width_m": 60, "pcn": 80, "surface": "ASPH"}
+        {
+          "designator": "09L/27R",
+          "lda_m": 3000,
+          "toda_m": 3700,
+          "width_m": 60,
+          "pcn": 80,
+          "surface": "ASPH"
+        },
+        {
+          "designator": "09R/27L",
+          "lda_m": 3700,
+          "toda_m": 3700,
+          "width_m": 60,
+          "pcn": 80,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology", "fire"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology",
+        "fire"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBKP",
@@ -52,15 +99,31 @@
       "lon": -47.1345,
       "elevation_ft": 2170,
       "runways": [
-        {"designator": "15/33", "lda_m": 3240, "toda_m": 3240, "width_m": 60, "pcn": 72, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 3240,
+          "toda_m": 3240,
+          "width_m": 60,
+          "pcn": 72,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBRJ",
@@ -71,36 +134,82 @@
       "lon": -43.1631,
       "elevation_ft": 11,
       "runways": [
-        {"designator": "02L/20R", "lda_m": 1323, "toda_m": 1323, "width_m": 45, "pcn": 55, "surface": "ASPH"},
-        {"designator": "02R/20L", "lda_m": 1289, "toda_m": 1289, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+        {
+          "designator": "02L/20R",
+          "lda_m": 1323,
+          "toda_m": 1323,
+          "width_m": 45,
+          "pcn": 55,
+          "surface": "ASPH"
+        },
+        {
+          "designator": "02R/20L",
+          "lda_m": 1289,
+          "toda_m": 1289,
+          "width_m": 45,
+          "pcn": 55,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBGL",
       "name": "Galeão - Antonio Carlos Jobim",
       "city": "Rio de Janeiro",
       "uf": "RJ",
-      "lat": -22.8100,
+      "lat": -22.81,
       "lon": -43.2506,
       "elevation_ft": 28,
       "runways": [
-        {"designator": "10/28", "lda_m": 4000, "toda_m": 4000, "width_m": 60, "pcn": 85, "surface": "ASPH"},
-        {"designator": "15/33", "lda_m": 3180, "toda_m": 3180, "width_m": 60, "pcn": 85, "surface": "ASPH"}
+        {
+          "designator": "10/28",
+          "lda_m": 4000,
+          "toda_m": 4000,
+          "width_m": 60,
+          "pcn": 85,
+          "surface": "ASPH"
+        },
+        {
+          "designator": "15/33",
+          "lda_m": 3180,
+          "toda_m": 3180,
+          "width_m": 60,
+          "pcn": 85,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology", "fire"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology",
+        "fire"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBCF",
@@ -111,15 +220,31 @@
       "lon": -43.9719,
       "elevation_ft": 2715,
       "runways": [
-        {"designator": "16/34", "lda_m": 3000, "toda_m": 3000, "width_m": 60, "pcn": 70, "surface": "ASPH"}
+        {
+          "designator": "16/34",
+          "lda_m": 3000,
+          "toda_m": 3000,
+          "width_m": 60,
+          "pcn": 70,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBBR",
@@ -130,16 +255,40 @@
       "lon": -47.9186,
       "elevation_ft": 3479,
       "runways": [
-        {"designator": "11L/29R", "lda_m": 3300, "toda_m": 3300, "width_m": 60, "pcn": 80, "surface": "ASPH"},
-        {"designator": "11R/29L", "lda_m": 3300, "toda_m": 3300, "width_m": 60, "pcn": 80, "surface": "ASPH"}
+        {
+          "designator": "11L/29R",
+          "lda_m": 3300,
+          "toda_m": 3300,
+          "width_m": 60,
+          "pcn": 80,
+          "surface": "ASPH"
+        },
+        {
+          "designator": "11R/29L",
+          "lda_m": 3300,
+          "toda_m": 3300,
+          "width_m": 60,
+          "pcn": 80,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology", "fire"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology",
+        "fire"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBSV",
@@ -150,15 +299,31 @@
       "lon": -38.3225,
       "elevation_ft": 64,
       "runways": [
-        {"designator": "10/28", "lda_m": 3005, "toda_m": 3005, "width_m": 60, "pcn": 72, "surface": "ASPH"}
+        {
+          "designator": "10/28",
+          "lda_m": 3005,
+          "toda_m": 3005,
+          "width_m": 60,
+          "pcn": 72,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBPA",
@@ -169,15 +334,31 @@
       "lon": -51.1713,
       "elevation_ft": 11,
       "runways": [
-        {"designator": "11/29", "lda_m": 3200, "toda_m": 3200, "width_m": 60, "pcn": 68, "surface": "ASPH"}
+        {
+          "designator": "11/29",
+          "lda_m": 3200,
+          "toda_m": 3200,
+          "width_m": 60,
+          "pcn": 68,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBCT",
@@ -188,15 +369,31 @@
       "lon": -49.1758,
       "elevation_ft": 2988,
       "runways": [
-        {"designator": "15/33", "lda_m": 2500, "toda_m": 2500, "width_m": 60, "pcn": 70, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 2500,
+          "toda_m": 2500,
+          "width_m": 60,
+          "pcn": 70,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBFL",
@@ -207,15 +404,31 @@
       "lon": -48.5522,
       "elevation_ft": 20,
       "runways": [
-        {"designator": "14/32", "lda_m": 2779, "toda_m": 2779, "width_m": 45, "pcn": 60, "surface": "ASPH"}
+        {
+          "designator": "14/32",
+          "lda_m": 2779,
+          "toda_m": 2779,
+          "width_m": 45,
+          "pcn": 60,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBRE",
@@ -226,15 +439,30 @@
       "lon": -35.3747,
       "elevation_ft": 171,
       "runways": [
-        {"designator": "17/35", "lda_m": 2804, "toda_m": 2804, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+        {
+          "designator": "17/35",
+          "lda_m": 2804,
+          "toda_m": 2804,
+          "width_m": 60,
+          "pcn": 60,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs"],
+      "services": [
+        "handling",
+        "customs"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBFZ",
@@ -245,15 +473,31 @@
       "lon": -38.5326,
       "elevation_ft": 82,
       "runways": [
-        {"designator": "13/31", "lda_m": 2545, "toda_m": 2545, "width_m": 60, "pcn": 65, "surface": "ASPH"}
+        {
+          "designator": "13/31",
+          "lda_m": 2545,
+          "toda_m": 2545,
+          "width_m": 60,
+          "pcn": 65,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBBH",
@@ -261,18 +505,31 @@
       "city": "Belo Horizonte",
       "uf": "MG",
       "lat": -19.8512,
-      "lon": -43.9500,
+      "lon": -43.95,
       "elevation_ft": 2589,
       "runways": [
-        {"designator": "12/30", "lda_m": 1900, "toda_m": 1900, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+        {
+          "designator": "12/30",
+          "lda_m": 1900,
+          "toda_m": 1900,
+          "width_m": 45,
+          "pcn": 42,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBFI",
@@ -283,15 +540,30 @@
       "lon": -54.5356,
       "elevation_ft": 787,
       "runways": [
-        {"designator": "14/32", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+        {
+          "designator": "14/32",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 55,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs"],
+      "services": [
+        "handling",
+        "customs"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBUL",
@@ -302,15 +574,29 @@
       "lon": -48.2259,
       "elevation_ft": 3094,
       "runways": [
-        {"designator": "17/35", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 50, "surface": "ASPH"}
+        {
+          "designator": "17/35",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 50,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBRP",
@@ -321,15 +607,29 @@
       "lon": -47.5478,
       "elevation_ft": 1806,
       "runways": [
-        {"designator": "15/33", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 48,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBSJ",
@@ -340,53 +640,87 @@
       "lon": -45.8615,
       "elevation_ft": 2120,
       "runways": [
-        {"designator": "15/33", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 50, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 50,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBST",
       "name": "Base Aérea de Santos - Guarujá",
       "city": "Guarujá",
       "uf": "SP",
-      "lat": -23.9280,
-      "lon": -46.3000,
+      "lat": -23.928,
+      "lon": -46.3,
       "elevation_ft": 10,
       "runways": [
-        {"designator": "17/35", "lda_m": 1620, "toda_m": 1620, "width_m": 30, "pcn": 35, "surface": "ASPH"}
+        {
+          "designator": "17/35",
+          "lda_m": 1620,
+          "toda_m": 1620,
+          "width_m": 30,
+          "pcn": 35,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SDCO",
       "name": "Sorocaba",
       "city": "Sorocaba",
       "uf": "SP",
-      "lat": -23.4800,
-      "lon": -47.4900,
+      "lat": -23.48,
+      "lon": -47.49,
       "elevation_ft": 1949,
       "runways": [
-        {"designator": "12/30", "lda_m": 1800, "toda_m": 1800, "width_m": 30, "pcn": 30, "surface": "ASPH"}
+        {
+          "designator": "12/30",
+          "lda_m": 1800,
+          "toda_m": 1800,
+          "width_m": 30,
+          "pcn": 30,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SBCG",
@@ -397,34 +731,64 @@
       "lon": -54.6726,
       "elevation_ft": 1833,
       "runways": [
-        {"designator": "15/33", "lda_m": 2600, "toda_m": 2600, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 2600,
+          "toda_m": 2600,
+          "width_m": 45,
+          "pcn": 55,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs"],
+      "services": [
+        "handling",
+        "customs"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBCY",
       "name": "Marechal Rondon",
       "city": "Várzea Grande",
       "uf": "MT",
-      "lat": -15.6530,
+      "lat": -15.653,
       "lon": -56.1167,
       "elevation_ft": 617,
       "runways": [
-        {"designator": "17/35", "lda_m": 2500, "toda_m": 2500, "width_m": 45, "pcn": 55, "surface": "ASPH"}
+        {
+          "designator": "17/35",
+          "lda_m": 2500,
+          "toda_m": 2500,
+          "width_m": 45,
+          "pcn": 55,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs"],
+      "services": [
+        "handling",
+        "customs"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBMN",
@@ -435,15 +799,31 @@
       "lon": -60.0497,
       "elevation_ft": 265,
       "runways": [
-        {"designator": "10/28", "lda_m": 2700, "toda_m": 2700, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+        {
+          "designator": "10/28",
+          "lda_m": 2700,
+          "toda_m": 2700,
+          "width_m": 60,
+          "pcn": 60,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBBE",
@@ -454,15 +834,31 @@
       "lon": -48.4762,
       "elevation_ft": 54,
       "runways": [
-        {"designator": "06/24", "lda_m": 2500, "toda_m": 2500, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+        {
+          "designator": "06/24",
+          "lda_m": 2500,
+          "toda_m": 2500,
+          "width_m": 60,
+          "pcn": 60,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs", "meteorology"],
+      "services": [
+        "handling",
+        "customs",
+        "meteorology"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBTE",
@@ -473,15 +869,28 @@
       "lon": -42.8238,
       "elevation_ft": 220,
       "runways": [
-        {"designator": "12/30", "lda_m": 2500, "toda_m": 2500, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+        {
+          "designator": "12/30",
+          "lda_m": 2500,
+          "toda_m": 2500,
+          "width_m": 45,
+          "pcn": 48,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBMO",
@@ -492,34 +901,57 @@
       "lon": -35.7917,
       "elevation_ft": 387,
       "runways": [
-        {"designator": "12/30", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+        {
+          "designator": "12/30",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 48,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBIL",
       "name": "Jorge Amado",
       "city": "Ilhéus",
       "uf": "BA",
-      "lat": -14.8160,
+      "lat": -14.816,
       "lon": -39.0335,
       "elevation_ft": 15,
       "runways": [
-        {"designator": "14/32", "lda_m": 1750, "toda_m": 1750, "width_m": 30, "pcn": 32, "surface": "ASPH"}
+        {
+          "designator": "14/32",
+          "lda_m": 1750,
+          "toda_m": 1750,
+          "width_m": 30,
+          "pcn": 32,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBPS",
@@ -530,15 +962,25 @@
       "lon": -39.0808,
       "elevation_ft": 164,
       "runways": [
-        {"designator": "15/33", "lda_m": 1800, "toda_m": 1800, "width_m": 30, "pcn": 30, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 1800,
+          "toda_m": 1800,
+          "width_m": 30,
+          "pcn": 30,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBLO",
@@ -549,15 +991,29 @@
       "lon": -51.1301,
       "elevation_ft": 1867,
       "runways": [
-        {"designator": "13/31", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+        {
+          "designator": "13/31",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 48,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBMG",
@@ -568,15 +1024,25 @@
       "lon": -52.0121,
       "elevation_ft": 1788,
       "runways": [
-        {"designator": "14/32", "lda_m": 2000, "toda_m": 2000, "width_m": 30, "pcn": 38, "surface": "ASPH"}
+        {
+          "designator": "14/32",
+          "lda_m": 2000,
+          "toda_m": 2000,
+          "width_m": 30,
+          "pcn": 38,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SBIP",
@@ -587,15 +1053,25 @@
       "lon": -42.4878,
       "elevation_ft": 784,
       "runways": [
-        {"designator": "15/33", "lda_m": 1500, "toda_m": 1500, "width_m": 30, "pcn": 28, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 1500,
+          "toda_m": 1500,
+          "width_m": 30,
+          "pcn": 28,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": false,
       "has_lighting": false,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SBMK",
@@ -606,15 +1082,26 @@
       "lon": -43.8189,
       "elevation_ft": 2191,
       "runways": [
-        {"designator": "14/32", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+        {
+          "designator": "14/32",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 42,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SBSG",
@@ -625,15 +1112,30 @@
       "lon": -35.3747,
       "elevation_ft": 171,
       "runways": [
-        {"designator": "17/35", "lda_m": 2804, "toda_m": 2804, "width_m": 60, "pcn": 60, "surface": "ASPH"}
+        {
+          "designator": "17/35",
+          "lda_m": 2804,
+          "toda_m": 2804,
+          "width_m": 60,
+          "pcn": 60,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling", "customs"],
+      "services": [
+        "handling",
+        "customs"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBGP",
@@ -644,15 +1146,25 @@
       "lon": -46.9557,
       "elevation_ft": 2648,
       "runways": [
-        {"designator": "15/33", "lda_m": 1830, "toda_m": 1830, "width_m": 30, "pcn": 30, "surface": "ASPH"}
+        {
+          "designator": "15/33",
+          "lda_m": 1830,
+          "toda_m": 1830,
+          "width_m": 30,
+          "pcn": 30,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": false,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SBJV",
@@ -663,15 +1175,28 @@
       "lon": -48.7983,
       "elevation_ft": 15,
       "runways": [
-        {"designator": "13/31", "lda_m": 2000, "toda_m": 2000, "width_m": 30, "pcn": 38, "surface": "ASPH"}
+        {
+          "designator": "13/31",
+          "lda_m": 2000,
+          "toda_m": 2000,
+          "width_m": 30,
+          "pcn": 38,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBCH",
@@ -682,15 +1207,25 @@
       "lon": -52.6561,
       "elevation_ft": 2146,
       "runways": [
-        {"designator": "12/30", "lda_m": 1900, "toda_m": 1900, "width_m": 30, "pcn": 35, "surface": "ASPH"}
+        {
+          "designator": "12/30",
+          "lda_m": 1900,
+          "toda_m": 1900,
+          "width_m": 30,
+          "pcn": 35,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBPV",
@@ -701,15 +1236,28 @@
       "lon": -63.9023,
       "elevation_ft": 290,
       "runways": [
-        {"designator": "07/25", "lda_m": 2200, "toda_m": 2200, "width_m": 45, "pcn": 48, "surface": "ASPH"}
+        {
+          "designator": "07/25",
+          "lda_m": 2200,
+          "toda_m": 2200,
+          "width_m": 45,
+          "pcn": 48,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBAR",
@@ -720,34 +1268,57 @@
       "lon": -37.0703,
       "elevation_ft": 23,
       "runways": [
-        {"designator": "11/29", "lda_m": 2000, "toda_m": 2000, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+        {
+          "designator": "11/29",
+          "lda_m": 2000,
+          "toda_m": 2000,
+          "width_m": 45,
+          "pcn": 42,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP", "VOR"],
+      "iap_available": [
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "HJ",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     },
     {
       "icao": "SBMC",
       "name": "Cláudio",
       "city": "Macaé",
       "uf": "RJ",
-      "lat": -22.3400,
-      "lon": -41.7660,
+      "lat": -22.34,
+      "lon": -41.766,
       "elevation_ft": 11,
       "runways": [
-        {"designator": "14/32", "lda_m": 1800, "toda_m": 1800, "width_m": 30, "pcn": 28, "surface": "ASPH"}
+        {
+          "designator": "14/32",
+          "lda_m": 1800,
+          "toda_m": 1800,
+          "width_m": 30,
+          "pcn": 28,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["RNP"],
+      "iap_available": [
+        "RNP"
+      ],
       "has_fuel": true,
       "has_lighting": false,
       "operating_hours": "HJ",
       "services": [],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "G"
     },
     {
       "icao": "SBVT",
@@ -758,15 +1329,29 @@
       "lon": -40.2863,
       "elevation_ft": 11,
       "runways": [
-        {"designator": "12/30", "lda_m": 1830, "toda_m": 1830, "width_m": 45, "pcn": 42, "surface": "ASPH"}
+        {
+          "designator": "12/30",
+          "lda_m": 1830,
+          "toda_m": 1830,
+          "width_m": 45,
+          "pcn": 42,
+          "surface": "ASPH"
+        }
       ],
-      "iap_available": ["ILS", "RNP", "VOR"],
+      "iap_available": [
+        "ILS",
+        "RNP",
+        "VOR"
+      ],
       "has_fuel": true,
       "has_lighting": true,
       "operating_hours": "H24",
-      "services": ["handling"],
+      "services": [
+        "handling"
+      ],
       "airac_cycle": "2613",
-      "airac_effective_date": "2026-11-27"
+      "airac_effective_date": "2026-11-27",
+      "airspace_class": "D"
     }
   ]
 }
