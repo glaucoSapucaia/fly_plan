@@ -13,7 +13,7 @@ conforme `app/.python-version`.
 ```bash
 cd app
 uv sync
-uv run pytest            # testes unitarios (110 casos: dispatch, airports, weather)
+uv run pytest            # testes unitarios (132 casos: dispatch, airports, weather, wb)
 ```
 
 ## Módulos
@@ -23,9 +23,9 @@ uv run pytest            # testes unitarios (110 casos: dispatch, airports, weat
 | `dispatch/`    | Cadastro de aeronave, entrada do voo, combustível mínimo RBAC 91, pesos previstos, cheque de equipamento IFR e calibração contra voo real. |
 | `airports/`    | Base ROTAER (40 aeródromos, ciclo AIRAC), checagem de pista (comprimento, PCN, largura) e alternativas IFR por equipamento. |
 | `weather/`     | METAR/TAF de protótipo com decodificação em claro, GO/NO-GO VFR por classe de espaço aéreo e turno, e viabilidade de aproximação IFR por procedimento e categoria. |
+| `wb/`          | Peso e balanceamento: estações com braços, CG nas fases ZFW/TOW/LW, envelope como polígono peso×CG e sugestões de correção (EXTRA > bagagem > remanejar pax > reduzir pax). |
 
-Próximos módulos previstos (Fase 1): `wb` (peso e balanceamento completo) e `fpl`
-(plano de voo ICAO texto).
+Próximo módulo previsto (Fase 1): `fpl` (plano de voo ICAO texto).
 
 ## CLI `flyplan`
 
@@ -68,7 +68,7 @@ Códigos de saída do `plan`:
 |--------|---------------------------------------------------------------|
 | 0      | GO                                                            |
 | 1      | aeronave inexistente ou capacidade de combustível excedida    |
-| 2      | peso excedido (MTOW/MLW/MZFW)                                |
+| 2      | peso excedido (MTOW/MLW/MZFW) ou CG fora do envelope          |
 | 3      | NO-GO IFR por equipamento mínimo faltante                     |
 
 Hoje a alternativa do IFR é entrada manual (`--alternate`); a sugestão automática chega
@@ -105,12 +105,31 @@ O `flyplan plan` e a página Despachar do Streamlit exibem o bloco Meteorologia
 dados. Detalhes e pendências: `docs/weather/weather-implementacao.md`; plano de
 testes manuais da UI: `docs/weather/weather-testes-manuais.md`.
 
+### Peso e balanceamento (Módulo 4)
+
+Braços por estação e envelope de CG (polígono peso×CG) vivem no cadastro da aeronave
+(`arms`/`cg_envelope`, em polegadas); fichas de amostra preenchidas: C172S, PR-ABC,
+PR-XYZ, BE58, B350, LJ45 e CJ3. Fichas sem cadastro exibem `SEM_ENVELOPE` com aviso.
+
+```bash
+uv run flyplan aircraft show PR-ABC     # braços e envelope cadastrados
+uv run flyplan plan --aircraft PR-ABC --from SBSP --to SBRJ \
+  --eobt 2026-12-29T12:00 --rules vfr --period day --pilot 80 --pax 75 --bag 20
+```
+
+O `flyplan plan` exibe o bloco "Peso e balanceamento" (estações, CG de ZFW/TOW/LW
+contra os limites do envelope) e retorna exit code 2 quando o CG sai do envelope, com
+sugestões de correção na ordem EXTRA > bagagem > remanejar pax > reduzir pax. A página
+Despachar do Streamlit plota o envelope com os pontos ZFW/TOW/LW. Detalhes:
+`docs/wb/wb-implementacao.md`; testes manuais: `docs/wb/wb-testes-manuais.md`.
+
 ## Testes
 
 `app/tests/<modulo>/` — os testes do módulo `dispatch` cobrem validações de modelo, regras
 de combustível RBAC 91 (30/45 min, alternativa, contingência 10%), pesos e limites,
 geometria contra pares conhecidos, equipamento mínimo IFR, cadastro guiado via CLI e
-calibração. Os módulos `airports` (ROTAER, checagem de pista, alternativas) e `weather`
-(parsers METAR/TAF, GO/NO-GO VFR, viabilidade IAP, tabela de mínimos real) têm suites
-próprias espelhadas na mesma estrutura. Testes de integração/e2e futuros devem ser
+calibração. Os módulos `airports` (ROTAER, checagem de pista, alternativas), `weather`
+(parsers METAR/TAF, GO/NO-GO VFR, viabilidade IAP, tabela de mínimos real) e `wb`
+(envelope de CG, CG por fase, sugestões de correção, fichas reais de amostra) têm
+suites próprias espelhadas na mesma estrutura. Testes de integração/e2e futuros devem ser
 marcados com `@pytest.mark.integration` para ficarem fora do CI de PR.

@@ -13,6 +13,9 @@ EFB Brasil — planejamento de voo para aviação geral brasileira, VFR e IFR, p
   - `docs/weather/weather-planejamento.md` — planejamento do módulo de meteorologia (Módulo 3);
   - `docs/weather/weather-implementacao.md` — relatório de implementação do Módulo 3;
   - `docs/weather/weather-testes-manuais.md` — plano de testes manuais do Módulo 3 (UI);
+  - `docs/wb/wb-planejamento.md` — planejamento do módulo de peso e balanceamento (Módulo 4);
+  - `docs/wb/wb-implementacao.md` — relatório de implementação do Módulo 4;
+  - `docs/wb/wb-testes-manuais.md` — plano de testes manuais do Módulo 4 (UI);
   - `docs/fase1.txt`, `docs/completo.txt` — PRD da Fase 1 e escopo completo do produto.
 - `app/` — código, um pacote por módulo de domínio, ambiente uv na própria pasta, com
   README de uso em `app/README.md`:
@@ -20,6 +23,7 @@ EFB Brasil — planejamento de voo para aviação geral brasileira, VFR e IFR, p
     pesos previstos e CLI `flyplan`;
   - `app/airports/` — base ROTAER, checagem de pista e alternativas IFR;
   - `app/weather/` — METAR/TAF de protótipo, GO/NO-GO VFR e viabilidade de aproximação IFR;
+  - `app/wb/` — peso e balanceamento com CG por fase e envelope cadastrado;
   - `app/tests/dispatch/` — testes do módulo;
   - `app/data/aircraft/` — cadastro persistido por matrícula.
 

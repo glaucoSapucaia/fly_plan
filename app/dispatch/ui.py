@@ -176,6 +176,7 @@ def page_dispatch() -> None:
 
     block_l = endurance_min = None
     weights = None
+    balance = None
     if fuel_plan is not None:
         block_l = planner.block_l(fuel_plan)
         endurance_min = planner.endurance_min(fuel_plan)
@@ -193,6 +194,18 @@ def page_dispatch() -> None:
                 reasons.append(
                     f"{check.label} excedido em {abs(check.margin_kg):.1f} kg"
                 )
+
+        # Peso e balanceamento (Módulo 4)
+        from wb.services.planner import BalancePlanner
+        from wb.models.balance import BalanceStatus
+
+        balance = BalancePlanner().plan(
+            aircraft, flight, block_l,
+            burn_to_destination_l=fuel_plan.main_leg.total_l,
+            weight_summary=weights,
+        )
+        if balance.status in (BalanceStatus.OUT_FWD, BalanceStatus.OUT_AFT):
+            reasons.extend(balance.reasons or ["CG fora do envelope cadastrado"])
 
     # Resumo
     st.subheader("Resumo do voo")
@@ -243,6 +256,108 @@ def page_dispatch() -> None:
             "Limite (kg)": [f"{c.limit_kg:.0f}" for c in weights.checks],
             "Margem (kg)": [f"{c.margin_kg:+.1f}" for c in weights.checks],
         })
+
+    # Peso e balanceamento (Módulo 4)
+    if balance is not None:
+        st.subheader("Peso e balanceamento")
+        if balance.status.value == "SEM_ENVELOPE":
+            for w in balance.warnings:
+                st.warning(f"⚠ {w}")
+            for r in balance.reasons:
+                st.error(f"• {r}")
+        else:
+            st.table({
+                "Estação": [s.label for s in balance.stations],
+                "Peso (kg)": [f"{s.weight_kg:.1f}" for s in balance.stations],
+                "Braço (in)": [f"{s.arm_in:.1f}" for s in balance.stations],
+                "Momento (kg·in)": [f"{s.moment_kg_in:.0f}" for s in balance.stations],
+            })
+            phase_rows = {
+                "Fase": [p.phase for p in balance.phases],
+                "Peso (kg)": [f"{p.weight_kg:.1f}" for p in balance.phases],
+                "CG (in)": [f"{p.cg_in:.2f}" if p.cg_in is not None else "—" for p in balance.phases],
+                "Mín. dianteiro (in)": [f"{p.fwd_limit_in:.2f}" if p.fwd_limit_in is not None else "—" for p in balance.phases],
+                "Máx. traseiro (in)": [f"{p.aft_limit_in:.2f}" if p.aft_limit_in is not None else "—" for p in balance.phases],
+                "Envelope": ["🟢 dentro" if p.inside is not False else "🔴 fora" for p in balance.phases],
+            }
+            st.table(phase_rows)
+            for r in balance.reasons:
+                st.error(f"• {r}")
+            for s in balance.suggestions:
+                st.info(f"→ Sugestão: {s}")
+
+            # Gráfico do envelope com os pontos ZFW/TOW/LW
+            env = [(v["cg_in"], v["weight_kg"]) for v in aircraft.cg_envelope]
+            if env:
+                xs = [p[0] for p in env] + [env[0][0]]
+                ys = [p[1] for p in env] + [env[0][1]]
+                phase_points = [
+                    (p.phase, p.cg_in, p.weight_kg) for p in balance.phases if p.cg_in is not None
+                ]
+                title = "Envelope de CG — ZFW / TOW / LW"
+                rendered = False
+                # Preferência: matplotlib (grupo ui). Fallback: altair, que acompanha
+                # o streamlit, para o gráfico nunca sumir por ambiente incompleto.
+                try:
+                    import matplotlib
+                    matplotlib.use("Agg")
+                    import matplotlib.pyplot as plt
+
+                    fig, ax = plt.subplots(figsize=(6, 4))
+                    ax.plot(xs, ys, "-o", color="#1f77b4", label="Envelope")
+                    colors = {"ZFW": "#2ca02c", "TOW": "#d62728", "LW": "#ff7f0e"}
+                    for phase_name, cg, weight in phase_points:
+                        ax.plot(cg, weight, "o", color=colors.get(phase_name, "gray"), markersize=8)
+                        ax.annotate(phase_name, (cg, weight), textcoords="offset points", xytext=(6, 4))
+                    ax.set_xlabel("CG (in)")
+                    ax.set_ylabel("Peso (kg)")
+                    ax.set_title(title)
+                    ax.grid(True, alpha=0.3)
+                    st.pyplot(fig)
+                    plt.close(fig)
+                    rendered = True
+                except ImportError:
+                    rendered = False
+                except Exception as chart_exc:
+                    st.caption(f"Gráfico matplotlib indisponível: {chart_exc}")
+                    rendered = False
+
+                if not rendered:
+                    try:
+                        import altair as alt
+                        import pandas as pd
+
+                        env_df = pd.DataFrame({"CG (in)": xs, "Peso (kg)": ys})
+                        pts_df = pd.DataFrame(
+                            [
+                                {"Fase": name, "CG (in)": cg, "Peso (kg)": weight}
+                                for name, cg, weight in phase_points
+                            ]
+                        )
+                        base_x = alt.X("CG (in):Q", scale=alt.Scale(zero=False))
+                        base_y = alt.Y("Peso (kg):Q", scale=alt.Scale(zero=False))
+                        line = (
+                            alt.Chart(env_df)
+                            .mark_line(point=True)
+                            .encode(x=base_x, y=base_y, tooltip=["CG (in)", "Peso (kg)"])
+                        )
+                        points = (
+                            alt.Chart(pts_df)
+                            .mark_point(size=140)
+                            .encode(
+                                x=base_x,
+                                y=base_y,
+                                color=alt.Color("Fase:N", legend=alt.Legend(title="Fase")),
+                                tooltip=["Fase", "CG (in)", "Peso (kg)"],
+                            )
+                        )
+                        st.altair_chart(
+                            (line + points).properties(title=title),
+                            use_container_width=True,
+                        )
+                        rendered = True
+                    except Exception as chart_exc:
+                        st.caption(f"Gráfico do envelope indisponível: {chart_exc}")
 
     # Checagem de pista do destino
     try:
@@ -590,7 +705,7 @@ def page_add_aircraft() -> None:
 
 def main() -> None:
     st.title("✈ flyplan — EFB Brasil")
-    st.caption("Combustível mínimo RBAC 91 · Pesos previstos · Aeródromos ROTAER · Alternativa IFR automática")
+    st.caption("Combustível mínimo RBAC 91 · Pesos previstos · Peso e balanceamento com envelope de CG · Aeródromos ROTAER · Alternativa IFR automática")
 
     page = st.sidebar.radio(
         "Navegação",
@@ -606,7 +721,7 @@ def main() -> None:
 
     st.sidebar.caption(
         "Dados locais em app/data/ (FLYPLAN_DATA_DIR para isolamento). "
-        "Meteo: dados de protótipo (Módulo 3). NOTAMs chegam no Módulo 4."
+        "Meteo: dados de protótipo (Módulo 3). W&B completo (Módulo 4). NOTAMs chegam no Módulo 5."
     )
 
 

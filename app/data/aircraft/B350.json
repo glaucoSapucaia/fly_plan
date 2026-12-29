@@ -35,8 +35,33 @@
     "mzfw_kg": 5900,
     "fuel_capacity_l": 2765
   },
-  "arms": {},
-  "cg_envelope": [],
+  "arms": {
+    "empty": 129.0,
+    "pilot": 132.0,
+    "pax_fwd": 132.0,
+    "pax_aft": 172.0,
+    "baggage_aft": 210.0,
+    "fuel": 152.0,
+    "pax_fwd_seats": 4
+  },
+  "cg_envelope": [
+    {
+      "weight_kg": 4640,
+      "cg_in": 128.0
+    },
+    {
+      "weight_kg": 6804,
+      "cg_in": 129.0
+    },
+    {
+      "weight_kg": 6804,
+      "cg_in": 138.0
+    },
+    {
+      "weight_kg": 4640,
+      "cg_in": 138.0
+    }
+  ],
   "equipment": [
     "DME",
     "GNSS",
